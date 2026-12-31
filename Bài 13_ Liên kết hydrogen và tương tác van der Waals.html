@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 13: Liên kết hydrogen và tương tác van der Waals</title>
+<meta name="claude:search" content="Lớp học tương tác Hoá học 10, Bài 13: Liên kết hydrogen và tương tác van der Waals. Học sinh bấm Bắt đầu để nghe giảng bằng giọng đọc tiếng Việt của trình duyệt, nội dung hiện dần lên bảng xanh theo lời giảng, có phụ đề, mục lục, câu hỏi nhanh và lời giải từng bước cho câu hỏi sách giáo khoa.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playpen+Sans:wght@500;700&display=swap">
+<style>
+/* Bảng xanh lớp học, phấn màu, máng phấn bằng gỗ. Một bảng màu cố định cho cả hai chế độ sáng/tối. */
+:root{--bang:#1b4538;--dam:#12322a;--nhat:#27584a;--phan:#f8f5e8;--vang:#ffe27a;--hong:#ffb9ad;--lam:#aee0ff;--go:#dcbb8a;--godam:#b98f58;--muc:#2a1b0c;
+--chu:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;--tay:"Playpen Sans","Be Vietnam Pro",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--bang);color:var(--phan);font:17px/1.6 var(--chu);display:grid;grid-template:auto minmax(0,1fr) auto/auto minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+button,select{font:600 16px/1.2 var(--chu);color:inherit;min-height:44px;border-radius:10px;cursor:pointer}
+button{border:0;background:none;padding:8px 14px}
+:focus-visible{outline:3px solid var(--lam);outline-offset:2px}
+svg{display:block}sub,sup{line-height:0;font-size:.72em}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:6px 14px;background:var(--dam)}
+header p{margin:0;flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{display:flex;align-items:center;gap:8px;background:var(--nhat)}
+header button:hover,header button[aria-pressed=true],header button[aria-expanded=true]{background:var(--phan);color:var(--dam)}
+@media(max-width:820px){header p{visibility:hidden}header button{font-size:15px;padding:8px 11px}}
+@media(max-width:480px){header{padding:6px 8px;gap:6px}header p{display:none}header button{flex:1;justify-content:center;font-size:14px;padding:6px 4px;gap:5px}.ic{width:19px;height:19px}}
+</style>
+<header>
+  <button id="nutMucLuc" aria-expanded="false" aria-controls="mucLuc"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Mục lục</button>
+  <p>Hoá học 10 · Bài 13</p>
+  <button id="nutTatCa" aria-pressed="false" title="Hiện toàn bộ bài ghi để chép hoặc xem lại"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg><span>Hiện toàn bộ bài ghi</span></button>
+  <button id="nutTuDau" title="Giảng lại từ đầu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5v5h5M4.6 10a8 8 0 1 1-.6 4"/></svg><span>Giảng lại từ đầu</span></button>
+</header>
+
+<style>
+#mucLuc{grid-row:2;width:310px;overflow-y:auto;background:var(--dam);padding:14px 12px 84px}
+#mucLuc h2{font:700 21px var(--tay);color:var(--vang);margin:4px 8px 10px}
+#mucLuc ol{list-style:none;margin:0;padding:0}
+#mucLuc button{display:flex;gap:10px;width:100%;text-align:left;font-weight:500;line-height:1.35;padding:10px;align-items:flex-start}
+#mucLuc .muc{font-weight:700}
+#mucLuc .con{padding-left:38px;font-size:15px;color:#d6e4db}
+#mucLuc button:hover{background:var(--nhat)}
+#mucLuc .dang{background:var(--vang);color:var(--muc)}
+#mucLuc i{font-style:normal;flex:none;width:18px;text-align:center}
+#mo{display:none}
+@media(max-width:1080px){
+ #mucLuc{position:fixed;z-index:9;top:56px;bottom:0;left:0;width:min(340px,88vw);box-shadow:12px 0 40px #0008}
+ #mo{position:fixed;z-index:8;inset:56px 0 0;background:#0007;min-height:0;border-radius:0;padding:0}
+ #mucLuc:not([hidden])~#mo{display:block}
+}
+</style>
+<nav id="mucLuc" aria-label="Mục lục bài giảng" hidden><h2>Mục lục</h2><ol></ol></nav>
+<button id="mo" aria-label="Đóng mục lục" tabindex="-1"></button>
+
+<style>
+main{grid-row:2;grid-column:2;overflow-y:auto;overscroll-behavior:contain}
+#bia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;max-width:1160px;margin:auto;padding:26px 28px;min-height:100%}
+#bia h1{font:700 clamp(32px,4.3vw,52px)/1.18 var(--tay);margin:0 0 14px;text-wrap:balance}
+#bia p{margin:0 0 20px;font-size:18px;max-width:34em}
+#batDau{background:var(--vang);color:var(--muc);font-size:20px;padding:15px 26px;display:inline-flex;gap:12px;align-items:center;min-height:56px}
+#batDau:hover{background:#fff0b0}
+#bia svg.ve{width:100%;height:auto;max-height:58vh}
+@media(max-width:720px){#bia{grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:12px;min-height:0}#bia p{font-size:17px;margin-bottom:16px}#bia svg.ve{max-height:34vh}}
+
+#bangViet{max-width:1000px;margin:auto;padding:6px 24px 45vh;font-size:clamp(19px,2vw,23px);line-height:1.55}
+.d{border-radius:12px;padding:9px 16px;margin:5px 0;cursor:pointer;scroll-margin:20px;border:2px solid transparent}
+.d.moi{animation:hien .7s ease both}
+@keyframes hien{from{opacity:0;transform:translateY(14px)}}
+.d:hover{background:#ffffff0f}
+.d.dang{background:#ffe27a24;border-color:var(--vang)}
+.d b{color:var(--vang);font-weight:700}
+.d.h1{margin-top:52px}.d.h1 h2{font:700 clamp(28px,3.6vw,40px)/1.25 var(--tay);color:var(--vang);margin:0;padding-bottom:8px;border-bottom:3px dashed #ffe27a88}
+.d.h1 small,.nhan{font:600 15px/1.4 var(--chu);color:#d6e4db;display:block}
+.d.h2{margin-top:26px}.d.h2 h3{font:700 clamp(23px,2.7vw,30px)/1.3 var(--tay);color:var(--lam);margin:0}
+.d.y{padding-left:42px;position:relative}.d.y::before{content:"–";position:absolute;left:18px;color:var(--vang);font-weight:700}
+.d.kn{border:2px solid var(--phan);padding:16px 20px;margin:12px 0;font-weight:500}.d.kn.dang{border-color:var(--vang)}
+.d.kn .nhan{color:var(--vang)}
+.d.meo{background:var(--vang);color:var(--muc);padding:15px 20px;margin:14px 0}.d.meo b{color:#8a1f10}.d.meo .nhan,.d.sgk .nhan{color:inherit;font-weight:700}
+.d.meo.dang,.d.sgk.dang{border-color:#fff;box-shadow:0 0 0 4px #ffffff55}
+.d.sgk{background:#cdeaff;color:#0c2f49;padding:15px 20px;margin:20px 0 10px}.d.sgk b{color:#0c2f49}
+.d.biet{background:var(--dam);padding:14px 20px}.d.biet .nhan{color:var(--hong);font-weight:700}
+.d.buoc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.d.buoc>em{font:700 16px/1.3 var(--chu);background:var(--lam);color:#0c2f49;border-radius:8px;padding:5px 10px;height:max-content;margin-top:4px;white-space:nowrap}
+@media(max-width:640px){.d.buoc{grid-template-columns:minmax(0,1fr)}.d.buoc>em{width:max-content}#bangViet{padding-inline:8px}.d{padding-inline:12px}.d.y{padding-left:32px}.d.y::before{left:12px}}
+.hinh{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center;align-items:flex-end}
+.hinh figure{margin:0;flex:1 1 270px;max-width:430px;text-align:center}.hinh svg{width:100%;height:auto}
+figcaption{font-size:17px;line-height:1.4;margin-top:4px}
+svg text{font-family:var(--chu);font-weight:700;text-anchor:middle;dominant-baseline:central}
+.lkh{stroke:var(--vang);stroke-width:5;stroke-dasharray:.1 11;stroke-linecap:round;animation:nhay 1.8s ease-in-out infinite}
+@keyframes nhay{50%{opacity:.4}}
+.bangso{overflow-x:auto}.bangso table{border-collapse:collapse;width:100%;font-size:.88em}
+caption{font-size:17px;padding-bottom:8px;font-weight:600}
+th,td{border:1.5px solid #ffffff66;padding:8px 9px;text-align:center}th{background:var(--nhat);font-weight:600}tbody th{text-align:left}
+.chuviet td{text-align:left;vertical-align:top}
+@media(max-width:600px){th,td{padding:7px 5px;font-size:15px;line-height:1.35}}
+.thang{display:grid;gap:10px}.thang div{display:grid;grid-template-columns:3.6em minmax(0,1fr) 6.4em;gap:10px;align-items:center}
+.thang span{position:relative;height:16px;border-radius:8px;background:#ffffff22}.thang span i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--lam)}.thang div.cao i{background:var(--hong)}
+.thang strong{font-size:.86em;white-space:nowrap}
+
+.hoi{background:var(--phan);color:#1a2b25;border-radius:16px;padding:18px 20px;margin:26px 0;border:3px solid transparent}
+.hoi.dang{border-color:var(--vang);box-shadow:0 0 0 4px #ffe27a55}.hoi.moi{animation:hien .7s ease both}
+.hoi h4{font:700 21px/1.4 var(--tay);margin:0 0 4px;color:#8a1f10}.hoi p{margin:0 0 12px;font-weight:600}
+.hoi .chon{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.hoi .chon button{display:flex;gap:12px;text-align:left;background:#e4ebe2;font-size:18px;font-weight:500;line-height:1.4;padding:12px 14px;border:2px solid #9db3a5}
+.hoi .chon button:hover{background:#d3dfd2}.hoi .chon button::before{content:attr(data-c);font-weight:700}
+.hoi .chon .sai{background:#ffd9d2;border-color:#b3301c}.hoi .chon .dung{background:#bfeccb;border-color:#14693a}
+.hoi .gt{margin:14px 0 0;font-weight:500;font-size:18px}.hoi .gt strong{display:block}
+.hoi .nghe{color:#0c4a70;padding:6px 0;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#ketQua{background:var(--nhat);border-radius:14px;padding:18px 22px;margin:20px 0}
+</style>
+<main id="cuon" tabindex="-1">
+  <section id="bia">
+    <div>
+      <h1>Liên kết hydrogen và tương tác van&nbsp;der&nbsp;Waals</h1>
+      <p>Vì sao nước sôi ở 100 °C, còn nhiều chất khác đã bay hơi từ khi lạnh buốt? Bấm nút bên dưới, cả lớp cùng nghe giảng và xem bảng viết dần theo lời thầy cô.</p>
+      <button id="batDau"><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor"><path d="M7 4l13 8-13 8z"/></svg><span>Bắt đầu nghe giảng</span></button>
+    </div>
+    <div id="hinhBia"></div>
+  </section>
+  <div id="bangViet" aria-live="off"></div>
+</main>
+
+<style>
+footer{grid-column:1/-1;position:relative;background:var(--go);color:var(--muc);border-top:7px solid var(--godam);z-index:5}
+#phuDe{display:flex;align-items:center;gap:16px;background:var(--dam);color:var(--phan);padding:8px 22px 8px 150px;min-height:84px;font-size:20px;line-height:1.5}
+#phuDe p{margin:0;max-width:52em}#phuDe span{opacity:.62;transition:opacity .2s}#phuDe span.r{opacity:1}
+#gv{position:absolute;left:18px;top:-46px;width:122px;height:136px}
+#gv svg{width:100%;height:100%}
+.noi #mieng{animation:mieng .32s ease-in-out infinite alternate}#mieng{transform-origin:60px 74px}
+@keyframes mieng{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}
+#mat{animation:chop 4.6s infinite;transform-origin:60px 56px}@keyframes chop{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+.khongPD #phuDe{min-height:0;height:0;padding-block:0;overflow:hidden}.khongPD #gv{display:none}
+#tien{display:flex;align-items:center;gap:14px;padding:8px 22px 0;font-weight:600;font-size:15px}
+#tien input{flex:1;accent-color:#0f5a44;height:28px;margin:0;cursor:pointer;color-scheme:light}
+#nut{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 16px 10px}
+#nut button,#nut select{background:#f3dfbd;color:var(--muc);border:0;display:flex;align-items:center;gap:8px;padding:8px 13px;color-scheme:light}
+#nut button:hover{background:#fff}#nut button[aria-pressed=false]{background:#cda870}
+#nut #choi{background:#0f4a39;color:#fff;font-size:18px;min-height:54px;padding:8px 24px;min-width:172px;justify-content:center}#nut #choi:hover{background:#0a3628}
+#caiDat{position:absolute;right:16px;bottom:calc(100% + 12px);width:min(400px,calc(100vw - 24px));max-height:62vh;overflow:auto;background:#fff;color:#1a2b25;border-radius:14px;padding:16px 18px;box-shadow:0 14px 44px #0009;font-size:16px;color-scheme:light}
+#caiDat label{display:block;font-weight:600;margin-bottom:12px}#caiDat select{width:100%;margin-top:4px;padding:8px;border:2px solid #7d9487;background:#fff;font-size:16px;font-weight:500}
+#caiDat button{background:#0f4a39;color:#fff}#caiDat p{margin:12px 0 0;line-height:1.5}
+#bao{position:absolute;left:50%;translate:-50% 0;bottom:calc(100% + 60px);width:min(620px,calc(100vw - 24px));background:#fff;color:#1a2b25;border-radius:14px;padding:14px 18px;box-shadow:0 14px 44px #0009;z-index:6;font-size:16px}
+#bao p{margin:0 0 10px}#bao button{background:#0f4a39;color:#fff;margin:0 8px 0 0}
+@media(max-width:860px){#nut button span{display:none}#nut #choi span{display:inline}#nut{gap:7px}}
+@media(max-width:600px){
+ #phuDe{padding:8px 12px 8px 84px;font-size:16px;min-height:92px;line-height:1.45}#gv{left:6px;width:74px;height:84px;top:4px}
+ #tien{padding:6px 12px 0;gap:10px;font-size:14px;flex-wrap:wrap}#tien input{flex-basis:100%;order:3;height:20px}#tien output{white-space:nowrap}#tenPhan{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ #nut{padding:2px 6px 8px;gap:4px}#nut button{padding:8px 9px}#nut #choi{min-width:0;padding:8px 6px;font-size:15px;flex:1;white-space:nowrap;gap:5px}#nut select{padding:6px 2px;width:62px;font-size:15px}
+}
+</style>
+<footer>
+  <div id="phuDe"><p>Chào các em! Các em bấm nút Bắt đầu để vào bài nhé.</p></div>
+  <div id="gv" aria-hidden="true"><svg viewBox="0 0 120 134">
+    <path d="M10 134c0-30 20-42 50-42s50 12 50 42z" fill="#33607f"/><path d="M46 90l14 20 14-20z" fill="#fff"/><path id="caVat" d="M56 104h8l4 30H52z" fill="#b3301c"/>
+    <rect x="50" y="78" width="20" height="20" rx="8" fill="#e2ab86"/>
+    <g id="tocCo"><path d="M24 58c-4-36 16-48 36-48s40 12 36 48c2 16 0 28-6 34H30c-6-6-8-18-6-34z" fill="#5d5a5c"/></g>
+    <ellipse cx="60" cy="56" rx="29" ry="33" fill="#f2c4a0"/>
+    <g id="tocThay"><path d="M30 50c-3-24 12-36 31-36 18 0 33 12 29 36-3-12-9-19-15-22-12 4-28 4-36 0-5 5-8 12-9 22z" fill="#d9dcdc"/></g>
+    <g id="maiCo"><path d="M31 48c2-22 14-32 30-32 15 0 27 10 28 32-8-6-18-12-24-20-8 10-20 16-34 20z" fill="#5d5a5c"/></g>
+    <g id="mat"><circle cx="48" cy="56" r="3.4" fill="#2a1b0c"/><circle cx="72" cy="56" r="3.4" fill="#2a1b0c"/></g>
+    <g fill="none" stroke="#2a1b0c" stroke-width="2.2"><circle cx="48" cy="56" r="9.5"/><circle cx="72" cy="56" r="9.5"/><path d="M57.500 55q2.500-2 5 0M38.500 54l-7-2M81.500 54l7-2"/></g>
+    <path d="M59 62q-3 5 2 5" fill="none" stroke="#c98d67" stroke-width="2" stroke-linecap="round"/>
+    <ellipse id="mieng" cx="60" cy="74" rx="8" ry="3.600" fill="#8a2a20"/></svg></div>
+  <div id="tien"><span id="tenPhan">Phần 1</span><input id="thanh" type="range" min="0" value="0" aria-label="Tiến độ toàn bài"><output id="soDoan"></output></div>
+  <div id="nut">
+    <button id="lui" title="Lùi đoạn trước (←)" aria-label="Lùi đoạn trước"><svg class="ic" viewBox="0 0 24 24"><path d="M19 5v14L9 12zM5 5v14"/></svg><span>Đoạn trước</span></button>
+    <button id="ngheLai" title="Nghe lại đoạn này (R)" aria-label="Nghe lại đoạn hiện tại"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5v5h5M4.600 10a8 8 0 1 1-.6 4"/></svg><span>Nghe lại</span></button>
+    <button id="choi" title="Phím cách"><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor"><path/></svg><span>Bắt đầu</span></button>
+    <button id="toi" title="Tiến đoạn sau (→)" aria-label="Tiến đoạn sau"><span>Đoạn sau</span><svg class="ic" viewBox="0 0 24 24"><path d="M5 5v14l10-7zM19 5v14"/></svg></button>
+    <select id="tocDo" aria-label="Tốc độ đọc"><option value=".75">0.75x</option><option value=".9">0.9x</option><option value="1">1.0x</option><option value="1.15">1.15x</option><option value="1.25">1.25x</option></select>
+    <button id="nutPD" aria-pressed="true" title="Bật/tắt phụ đề (C)" aria-label="Bật tắt phụ đề"><svg class="ic" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 11h4M14 11h3M7 15h7"/></svg><span>Phụ đề</span></button>
+    <button id="nutCD" aria-expanded="false" aria-controls="caiDat" title="Chọn giọng đọc" aria-label="Chọn giọng đọc"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg><span>Giọng đọc</span></button>
+  </div>
+  <div id="caiDat" hidden>
+    <label>Giọng đọc tiếng Việt<select id="giong"></select></label>
+    <label>Người đứng lớp xưng là<select id="xung"><option value="auto">Tự chọn theo giọng đọc</option><option value="thầy">Thầy</option><option value="cô">Cô</option></select></label>
+    <button id="thu">Nghe thử giọng này</button>
+    <p id="huongDan"></p>
+  </div>
+  <div id="bao" role="alert" hidden><p></p><button id="baoOk">Đã hiểu</button><button id="baoCD">Xem cách cài giọng</button></div>
+</footer>
+
+<script>
+{
+/* ============ 1. HÌNH VẼ ============ */
+const MAU={H:'#f8f5e8',O:'#ff9b8c',N:'#9accff',F:'#ffe27a',C:'#b7c7bd',S:'#f0bf5a'};
+// a: nguyên tử {tên:[x,y]}, b: liên kết cộng hoá trị, h: liên kết hydrogen, l: cặp electron riêng [nguyên tử, góc], t: chữ [x,y,chữ,màu,cỡ], mo: nguyên tử vẽ mờ
+const mol=(w,h,o)=>{
+  const A=o.a,mo=o.mo||[],net=(p,c)=>`<line x1="${A[p[0]][0]}" y1="${A[p[0]][1]}" x2="${A[p[1]][0]}" y2="${A[p[1]][1]}" ${c}/>`;
+  const R=k=>k[0]=='H'?15:21;
+  const hyd=p=>{const[x1,y1]=A[p[0]],[x2,y2]=A[p[1]],d=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/d,v=(y2-y1)/d,r=R(p[0])+8,s=R(p[1])+8;return `<line class="lkh" x1="${x1+u*r}" y1="${y1+v*r}" x2="${x2-u*s}" y2="${y2-v*s}"/>`};
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${o.ten||'Sơ đồ phân tử'}">`+
+  (o.b||[]).map(p=>net(p,`stroke="#f8f5e8" stroke-width="5" ${mo.includes(p[1])?'opacity=".45"':''}`)).join('')+(o.h||[]).map(hyd).join('')+
+  (o.l||[]).map(([k,g])=>{const t=g*Math.PI/180,x=A[k][0]+29*Math.cos(t),y=A[k][1]+29*Math.sin(t),p=-Math.sin(t)*6,q=Math.cos(t)*6;return `<circle cx="${x+p}" cy="${y+q}" r="3.400" fill="#aee0ff"/><circle cx="${x-p}" cy="${y-q}" r="3.400" fill="#aee0ff"/>`}).join('')+
+  Object.entries(A).map(([k,[x,y]])=>`<g ${mo.includes(k)?'opacity=".55"':''}><circle cx="${x}" cy="${y}" r="${R(k)}" fill="${MAU[k[0]]}"/><text x="${x}" y="${y+1}" font-size="18" fill="#12322a">${k[0]}</text></g>`).join('')+
+  (o.t||[]).map(([x,y,s,c,z])=>`<text x="${x}" y="${y}" font-size="${z||18}" fill="${c||'#f8f5e8'}">${s}</text>`).join('')+(o.them||'')+'</svg>'};
+const hinh=(...f)=>`<div class="hinh">${f.map(([s,c])=>`<figure>${s}${c?`<figcaption>${c}</figcaption>`:''}</figure>`).join('')}</div>`;
+// nhóm nguyên tử viết bằng chữ (CH₃, CH₂...) nối nhau, có đường tiếp xúc lượn sóng
+const nhom=(w,h,n,b,tx,ten)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ten}">`+b.map(([i,j])=>`<line x1="${n[i][0]}" y1="${n[i][1]}" x2="${n[j][0]}" y2="${n[j][1]}" stroke="#f8f5e8" stroke-width="4"/>`).join('')+
+  tx.map(([x1,y1,x2,y2])=>{let s=`M${x1} ${y1}`,k=8;for(let i=1;i<=k;i++){const d=i<k?(i%2?6:-6):0,L=Math.hypot(x2-x1,y2-y1);s+=`L${x1+(x2-x1)*i/k-(y2-y1)/L*d} ${y1+(y2-y1)*i/k+(x2-x1)/L*d}`}return `<path d="${s}" fill="none" stroke="#ffe27a" stroke-width="3" stroke-linejoin="round"/>`}).join('')+
+  n.map(([x,y,s])=>`<rect x="${x-(s.length>1?21:12)}" y="${y-13}" width="${s.length>1?42:24}" height="26" rx="8" fill="#1b4538"/><text x="${x}" y="${y}" font-size="18" fill="#f8f5e8">${s}</text>`).join('')+'</svg>';
+const may=(cx,cy,lech)=>{const e=[[-26,-8],[-18,12],[-8,-15],[-6,6],[6,16],[10,-12],[20,8],[27,-5]];return `<ellipse cx="${cx}" cy="${cy}" rx="${lech?46:40}" ry="${lech?32:38}" fill="#27584a" stroke="#f8f5e8" stroke-width="2.500"/><circle cx="${cx}" cy="${cy}" r="7" fill="#ff9b8c"/>`+e.map(([x,y])=>`<circle cx="${cx+(lech?14+x*.62:x)}" cy="${cy+y}" r="4" fill="#aee0ff"/>`).join('')+(lech?`<text x="${cx-28}" y="${cy-46}" font-size="21" fill="#ffb9ad">δ⁺</text><text x="${cx+28}" y="${cy-46}" font-size="21" fill="#aee0ff">δ⁻</text>`:'')};
+const khung=(w,h,s,ten)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ten}">${s}</svg>`;
+const mt=(x,y,X,c='#ffe27a')=>{const d=X>x?-1:1;return `<path d="M${x} ${y}H${X}M${X+d*8} ${y-7}L${X} ${y}l${d*8} 7" fill="none" stroke="${c}" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>`};
+const thang=(r,min,max,gc)=>`<div class="thang">${r.map(([t,v,s,cao])=>`<div class="${cao?'cao':''}"><b>${t}</b><span><i style="width:${(v-min)/(max-min)*100}%"></i></span><strong>${s}</strong></div>`).join('')}</div><span class="nhan">${gc}</span>`;
+const pentan=n=>{const y=[70,35],a=[];for(const d of[0,95])for(let i=0;i<n;i++)a.push([32+i*62,y[i%2]+d,i==0||i==n-1?'CH₃':'CH₂']);const b=[],t=[];for(let i=0;i<n-1;i++)b.push([i,i+1],[n+i,n+i+1]);for(let i=0;i<n;i++)t.push([a[i][0],a[i][1]+15,a[i][0],a[n+i][1]-15]);return nhom(64+(n-1)*62,190,a,b,t,'Hai phân tử mạch thẳng nằm sát nhau, tiếp xúc ở nhiều điểm')};
+const chuaNhanh=[pentan(5),pentan(4)];
+const neo=nhom(330,190,[[78,95,'C'],[30,45,'CH₃'],[126,45,'CH₃'],[30,145,'CH₃'],[126,145,'CH₃'],[252,95,'C'],[204,45,'CH₃'],[300,45,'CH₃'],[204,145,'CH₃'],[300,145,'CH₃']],[[0,1],[0,2],[0,3],[0,4],[5,6],[5,7],[5,8],[5,9]],[[148,45,182,45],[148,145,182,145]],'Hai phân tử neopentane chỉ chạm nhau ở hai điểm');
+const isob=nhom(330,190,[[78,90,'CH'],[78,30,'CH₃'],[30,145,'CH₃'],[126,145,'CH₃'],[252,90,'CH'],[252,30,'CH₃'],[204,145,'CH₃'],[300,145,'CH₃']],[[0,1],[0,2],[0,3],[4,5],[4,6],[4,7]],[[148,145,182,145]],'Hai phân tử isobutane ít chạm nhau');
+
+const V='#ffe27a',HG='#ffb9ad',L='#aee0ff';
+const h_haiNuoc=mol(360,190,{ten:'Hai phân tử nước cạnh nhau',a:{O1:[85,85],H1:[45,125],H2:[140,85],O2:[250,85],H3:[292,45],H4:[292,125]},b:[['O1','H1'],['O1','H2'],['O2','H3'],['O2','H4']],h:[['H2','O2']],t:[[95,30,'nét liền: rất chắc','',17],[195,125,'chấm: yếu hơn',V,17]]});
+const h_HF=mol(280,150,{ten:'Phân tử HF phân cực',a:{H1:[85,85],F1:[190,85]},b:[['H1','F1']],t:[[85,45,'δ⁺',HG,24],[190,40,'δ⁻',L,24]],them:mt(100,128,180)});
+const h_H2O=mol(280,150,{ten:'Phân tử nước phân cực',a:{O1:[140,60],H1:[80,105],H2:[200,105]},b:[['O1','H1'],['O1','H2']],t:[[140,20,'δ⁻',L,24],[48,105,'δ⁺',HG,24],[234,105,'δ⁺',HG,24]]});
+const h_NH3=mol(350,190,{ten:'Liên kết hydrogen giữa hai phân tử ammonia',a:{N1:[85,95],H1:[45,45],H2:[28,105],H3:[62,150],H4:[195,95],N2:[250,95],H5:[295,50],H6:[295,140]},b:[['N1','H1'],['N1','H2'],['N1','H3'],['N2','H4'],['N2','H5'],['N2','H6']],h:[['N1','H4']],l:[['N1',0],['N2',0]],t:[[100,55,'δ⁻',L,20],[195,60,'δ⁺',HG,20]]});
+const chuoi=(k)=>mol(400,140,{ten:'Chuỗi liên kết hydrogen',a:k?{O1:[40,55],H1:[95,55],F1:[170,55],H2:[225,55],O3:[300,55],H3:[355,55],H4:[22,108],H6:[282,108]}:{O1:[40,55],H1:[95,55],O2:[170,55],H2:[225,55],O3:[300,55],H3:[355,55],H4:[22,108],H5:[152,108],H6:[282,108]},b:k?[['O1','H1'],['F1','H2'],['O3','H3'],['O1','H4'],['O3','H6']]:[['O1','H1'],['O2','H2'],['O3','H3'],['O1','H4'],['O2','H5'],['O3','H6']],h:[['H1',k?'F1':'O2'],['H2','O3']]});
+const h_da=mol(360,280,{ten:'Một phân tử nước tạo bốn liên kết hydrogen',a:{O1:[180,140],O2:[180,28],H2:[180,74],O3:[52,200],H3:[134,161],O4:[232,250],H4:[204,186],O5:[318,140],H5:[266,140]},b:[['O2','H2'],['O1','H3'],['O1','H4'],['O5','H5']],h:[['H2','O1'],['H3','O3'],['H4','O4'],['H5','O1']],t:[[215,68,'1',V,20],[92,160,'2',V,20],[245,205,'3',V,20],[235,115,'4',V,20]]});
+const h_1a=mol(330,120,{ten:'Liên kết hydrogen giữa hai phân tử HF',a:{H1:[40,65],F1:[105,65],H2:[210,65],F2:[275,65]},b:[['H1','F1'],['H2','F2']],h:[['F1','H2']],l:[['F1',0],['F1',90],['F1',-90],['F2',0],['F2',90],['F2',-90]]});
+const h_1b=mol(330,190,{ten:'Liên kết hydrogen giữa HF và ammonia',a:{F1:[45,95],H1:[110,95],N1:[215,95],H2:[250,42],H3:[280,100],H4:[245,150]},b:[['F1','H1'],['N1','H2'],['N1','H3'],['N1','H4']],h:[['H1','N1']],l:[['N1',180],['F1',180],['F1',90],['F1',-90]]});
+const h_eth=mol(370,200,{ten:'Phân tử ethanol',a:{C1:[95,100],C2:[180,100],O1:[265,100],H1:[95,42],H2:[95,158],H3:[35,100],H4:[180,42],H5:[180,158],H6:[330,100]},b:[['C1','H1'],['C1','H2'],['C1','H3'],['C2','H4'],['C2','H5'],['C1','C2'],['C2','O1'],['O1','H6']],mo:['H1','H2','H3','H4','H5'],l:[['O1',90],['O1',-90]],t:[[325,68,'δ⁺',HG,20]],them:'<circle cx="330" cy="100" r="22" fill="none" stroke="#ffe27a" stroke-width="3.500"/>'});
+document.getElementById('hinhBia').innerHTML=mol(420,360,{ten:'Mạng phân tử nước nối nhau bằng liên kết hydrogen',a:{O1:[95,75],H1:[45,45],H2:[148,92],O2:[235,120],H3:[285,92],H4:[232,172],O3:[372,48],H5:[338,18],H6:[402,92],O4:[225,268],H7:[275,295],H8:[172,288],O5:[88,320],H9:[45,345],H0:[78,268],O6:[362,325],H:[400,290]},b:[['O1','H1'],['O1','H2'],['O2','H3'],['O2','H4'],['O3','H5'],['O3','H6'],['O4','H7'],['O4','H8'],['O5','H9'],['O5','H0'],['O6','H']],h:[['H2','O2'],['H3','O3'],['H4','O4'],['H7','O6'],['H8','O5']],t:[[332,214,'liên kết hydrogen',V,20]]}).replace('<svg','<svg class="ve"');
+
+/* ============ 2. BÀI GIẢNG ============
+   Mỗi đoạn: {loai, noiDungBang, loiGiang}. Sửa bài ở đây.
+   Từ "thầy" trong lời giảng tự đổi thành "cô" khi chọn giọng nữ. */
+const d=(loai,noiDungBang,loiGiang)=>({loai,noiDungBang,loiGiang});
+const hoi=(noiDungBang,loiGiang,chon)=>({loai:'hoi',noiDungBang,loiGiang,chon}); // chon: [đáp án, giải thích, đúng?]
+
+const BAI=[
+{ten:'Khởi động',trang:'SGK trang 64',doan:[
+d('h1','','Chào các em! Rất vui được gặp các em trong tiết Hoá học hôm nay. Các em ngồi thật thoải mái, mở sách trang 64. Thầy trò mình sẽ đi thật chậm và thật chắc nhé.'),
+d('y','Bài này trả lời: <b>điều gì giữ các phân tử ở gần nhau?</b>','Tên bài nghe hơi lạ, nhưng ý thì rất quen. Cả bài chỉ xoay quanh một câu hỏi: điều gì giữ các phân tử ở gần nhau? Em nào chưa vững Hoá cũng đừng lo, gặp từ khó thầy sẽ giải thích lại ngay.'),
+d('kn','<span class="nhan">Mục tiêu bài học</span>1. Hiểu liên kết hydrogen là gì, khi nào xuất hiện (F, O, N)<br>2. Biết liên kết hydrogen ảnh hưởng đến nước ra sao<br>3. Hiểu tương tác van der Waals và ảnh hưởng của nó tới nhiệt độ nóng chảy, nhiệt độ sôi','Học xong, các em sẽ làm được ba việc. Một, nói được liên kết hydrogen là gì và khi nào nó xuất hiện. Hai, giải thích được vì sao nước đặc biệt đến thế. Ba, hiểu tương tác van der Waals và ảnh hưởng của nó tới nhiệt độ nóng chảy, nhiệt độ sôi.'),
+d('sgk','<span class="nhan">Câu hỏi mở đầu (SGK trang 64)</span>Ở áp suất khí quyển, nhiệt độ sôi của H2O là 100 °C, CH4 là −161,58 °C, H2S là −60,28 °C. Vì sao các chất trên có nhiệt độ sôi khác nhau?','Sách mở đầu bằng một câu hỏi rất hay. Nước sôi ở 100 °C. Còn CH4, tức là khí methane có trong khí bi-ô-ga, sôi ở âm 161,58 °C. H2S, chất khí có mùi trứng thối, sôi ở âm 60,28 °C. Vì sao chúng khác nhau nhiều như vậy?'),
+d('ve',()=>thang([['H2O',100,'100 °C',1],['H2S',-60.28,'−60,28 °C'],['CH4',-161.58,'−161,58 °C']],-200,120,'Nhiệt độ sôi, vạch bắt đầu từ −200 °C. Thanh càng dài, nhiệt độ sôi càng cao.'),'Các em nhìn ba thanh trên bảng. Thanh càng dài thì nhiệt độ sôi càng cao. Thanh của nước dài vượt hẳn hai bạn còn lại. Chắc chắn nước có một bí mật.'),
+d('kn','<span class="nhan">Hiểu từ này trước đã</span><b>Nhiệt độ sôi</b>: nhiệt độ mà chất lỏng sôi, các phân tử rời nhau bay ra thành hơi.','Trước hết, thầy nhắc lại một từ. Nhiệt độ sôi là nhiệt độ mà chất lỏng sôi, các phân tử rời nhau để bay ra thành hơi. Giống nồi canh trên bếp: đun đủ nóng thì hơi nước bốc lên cuồn cuộn.'),
+d('y','Phân tử giữ nhau <b>càng chặt</b> → càng khó tách → nhiệt độ sôi <b>càng cao</b>','Hãy tưởng tượng một nhóm bạn đang nắm tay nhau. Nắm hờ thì kéo nhẹ là rời. Nắm chặt thì phải kéo thật mạnh. Phân tử cũng vậy: giữ nhau càng chặt thì càng tốn nhiệt để tách, nên nhiệt độ sôi càng cao. Các em nhớ câu này, nó theo mình suốt cả bài.'),
+hoi('Chất nào có các phân tử giữ nhau chặt nhất ở thể lỏng?','Mình thử một câu nhẹ nhàng nhé. Nước sôi ở 100 °C, H2S sôi ở âm 60,28 °C, CH4 sôi ở âm 161,58 °C. Vậy chất nào có các phân tử giữ nhau chặt nhất?',[
+ ['CH4 (sôi ở −161,58 °C)','CH4 sôi ở nhiệt độ thấp nhất, nghĩa là các phân tử tách nhau rất dễ, tức là giữ nhau lỏng nhất. Em chọn lại nhé.'],
+ ['H2O (sôi ở 100 °C)','Nước có nhiệt độ sôi cao nhất trong ba chất, nên các phân tử nước giữ nhau chặt nhất.',1],
+ ['H2S (sôi ở −60,28 °C)','H2S sôi ở âm 60,28 °C, vẫn thấp hơn nước rất nhiều. Em tìm chất có nhiệt độ sôi cao nhất nhé.']])
+]},
+{ten:'I. Mở đầu',trang:'SGK trang 64',doan:[
+d('h1','','Bây giờ mình vào mục một, phần mở đầu. Ở đây các em chỉ cần phân biệt được hai loại lực: lực ở bên trong phân tử, và lực ở giữa các phân tử với nhau.'),
+d('ve',()=>hinh([h_haiNuoc,'Hai phân tử H2O đứng cạnh nhau']),'Trên bảng là hai phân tử nước. Nét liền nối O với H trong cùng một phân tử, đó là liên kết cộng hoá trị, rất chắc. Còn hàng chấm vàng nằm giữa hai phân tử khác nhau. Lực này yếu hơn nhiều.'),
+d('y','<b>Trong</b> phân tử: liên kết cộng hoá trị (hai nguyên tử dùng chung electron), rất chắc','Liên kết cộng hoá trị là gì nhỉ? Là hai nguyên tử góp electron để dùng chung. Hãy coi mỗi phân tử là một bạn học sinh. Tay, chân, đầu của bạn gắn liền với cơ thể. Đó chính là liên kết cộng hoá trị.'),
+d('y','<b>Giữa</b> các phân tử: lực tương tác giữa các phân tử, yếu hơn rất nhiều','Còn khi hai bạn học sinh nắm tay nhau, đó là lực giữa các phân tử. Buông tay ra thì dễ thôi, mà bạn nào vẫn nguyên vẹn bạn nấy.'),
+d('kn','Lực tương tác giữa các phân tử <b>yếu hơn rất nhiều</b> so với liên kết ion, liên kết cộng hoá trị, liên kết kim loại.','Đây là ý sách nhấn mạnh, các em ghi vào vở nhé. Lực tương tác giữa các phân tử yếu hơn rất nhiều so với liên kết ion, liên kết cộng hoá trị và liên kết kim loại.'),
+d('meo','<span class="nhan">Đừng nhầm!</span>Khi nước sôi, phân tử H2O <b>không bị vỡ</b>. Chúng chỉ <b>rời nhau ra</b>.','Chỗ này rất nhiều bạn nhầm. Khi nước sôi, phân tử nước không vỡ thành hydrogen và oxygen đâu. Các phân tử chỉ buông tay nhau rồi bay lên. Hơi nước vẫn là H2O.'),
+d('y','Lực giữa các phân tử, hình dạng phân tử và mức độ phân cực quyết định <b>tính chất vật lí</b> (thể, nhiệt độ sôi, nhiệt độ nóng chảy...)','Với các chất có liên kết cộng hoá trị, tính chất vật lí do ba điều quyết định. Đó là lực giữa các phân tử, hình dạng của phân tử, và mức độ phân cực của liên kết. Tính chất vật lí là những thứ như chất rắn hay lỏng, sôi ở bao nhiêu độ.'),
+d('y','Ví dụ đời sống: <b>keo dán</b>, <b>bong bóng xà phòng</b>','Ngay quanh ta thôi. Keo dán giữ hai vật dính vào nhau là nhờ lực giữa các phân tử. Bong bóng xà phòng cũng vậy: phân tử nước và phân tử xà phòng níu nhau thành một màng mỏng, giữ không khí bên trong để bay lên.'),
+d('kn','Hai tương tác điển hình giữa các phân tử:<br>① <b>Liên kết hydrogen</b><br>② <b>Tương tác van der Waals</b> (đọc: Van đơ Van)','Có hai tương tác điển hình giữa các phân tử. Thứ nhất là liên kết hydrogen. Thứ hai là tương tác van der Waals. Đây cũng là hai phần lớn của bài. Mình học lần lượt từng phần nhé.'),
+hoi('Khi đun sôi nước, điều gì xảy ra với các phân tử H2O?','Câu hỏi nhanh nào. Khi đun sôi nước, điều gì xảy ra với các phân tử H2O?',[
+ ['Phân tử H2O vỡ thành khí hydrogen và khí oxygen','Đây là lỗi hay gặp nhất. Liên kết cộng hoá trị trong phân tử nước rất chắc, đun sôi không làm nó đứt được. Em thử lại nhé.'],
+ ['Phân tử H2O biến thành chất khác','Hơi nước vẫn là H2O, không có chất mới nào sinh ra. Đó là biến đổi vật lí. Em chọn lại nhé.'],
+ ['Các phân tử H2O rời xa nhau, mỗi phân tử vẫn nguyên vẹn','Các phân tử chỉ buông tay nhau để bay lên thành hơi. Lực giữa các phân tử bị thắng, còn liên kết trong phân tử vẫn nguyên.',1]])
+]},
+{ten:'II.1. Bản chất của liên kết hydrogen',trang:'SGK trang 64, 65',doan:[
+d('h1','','Mình sang mục hai: liên kết hydrogen. Đây là phần quan trọng nhất của bài, nên thầy sẽ đi từng bước thật nhỏ.'),
+d('h2','a) Vì sao H mang một phần điện tích dương?','Bước đầu tiên, ta tìm hiểu vì sao nguyên tử H trong các phân tử như HF, H2O, NH3 lại mang một phần điện tích dương.'),
+d('kn','<span class="nhan">Hiểu từ này trước đã</span><b>Độ âm điện</b>: khả năng hút electron về phía mình của nguyên tử trong liên kết.','Các em gặp lại một từ đã học: độ âm điện. Nói đời thường, đó là sức kéo electron của một nguyên tử khi tham gia liên kết. Số càng lớn thì kéo càng khoẻ.'),
+d('ve','<div class="bangso"><table><caption>Độ âm điện (SGK trang 64)</caption><thead><tr><th>H</th><th>N</th><th>O</th><th>F</th></tr></thead><tbody><tr><td>2,2</td><td>3,04</td><td>3,44</td><td>3,98</td></tr></tbody></table></div>','Các em nhìn bảng số. H chỉ có 2,2. Còn N là 3,04, O là 3,44, và F cao nhất, 3,98. Như vậy cả ba bạn N, O, F đều kéo electron khoẻ hơn H.'),
+d('y','Cặp electron dùng chung bị <b>hút lệch</b> về phía F, O, N → liên kết <b>phân cực</b>','Giống như trò kéo co giữa một anh lực sĩ và một em nhỏ. Sợi dây sẽ lệch về phía anh lực sĩ. Ở đây, cặp electron dùng chung bị kéo lệch về phía F, O hoặc N. Ta gọi đó là liên kết phân cực, nghĩa là hai đầu không đều nhau.'),
+d('ve',()=>hinh([h_HF,'HF: electron lệch về phía F'],[h_H2O,'H2O: electron lệch về phía O']),'Electron mang điện âm. Đầu nào có nhiều electron hơn thì hơi âm, ký hiệu δ−. Đầu nào bị kéo mất bớt electron thì hơi dương, ký hiệu δ+. Vậy H là đầu hơi dương, còn F và O là đầu hơi âm.'),
+d('kn','<b>δ−</b> (đen-ta âm): mang một phần điện tích âm → ở F, O, N<br><b>δ+</b> (đen-ta dương): mang một phần điện tích dương → ở H','Chữ cái Hy Lạp này đọc là đen-ta, các em cứ hiểu là một chút xíu. δ− là âm một chút xíu, nằm ở F, O, N. δ+ là dương một chút xíu, nằm ở H.'),
+d('h2','b) Liên kết hydrogen hình thành thế nào?','Có đầu dương, có đầu âm rồi. Bây giờ thì chuyện gì xảy ra khi hai phân tử đến gần nhau?'),
+d('kn','<span class="nhan">Hiểu từ này trước đã</span><b>Cặp electron chưa liên kết</b>: đôi electron ở lớp ngoài cùng của nguyên tử, chưa dùng chung với ai.','Thêm một từ nữa thôi. Cặp electron hoá trị chưa liên kết là đôi electron ở lớp ngoài cùng, chưa dùng chung với nguyên tử nào. Như đôi đũa để dành trên bàn, còn rảnh. Trên hình, thầy vẽ nó bằng hai chấm xanh.'),
+d('y','H (δ+) của phân tử này <b>hút</b> cặp electron chưa liên kết trên F, O, N của phân tử kia','Dương hút âm, giống hai nam châm trái cực. Đầu H hơi dương của phân tử này sẽ hút cặp electron còn rảnh trên F, O hoặc N của phân tử bên cạnh. Lực hút đó chính là liên kết hydrogen.'),
+d('ve',()=>hinh([h_NH3,'Hình 13.1. Liên kết hydrogen giữa hai phân tử ammonia (NH3)']),'Đây là hình 13.1 trong sách, vẽ hai phân tử NH3, tên là ammonia. N của phân tử bên trái có một cặp electron còn rảnh. Nó hút H của phân tử bên phải. Hàng chấm vàng ở giữa là liên kết hydrogen.'),
+d('kn','<span class="nhan">Khái niệm</span><b>Liên kết hydrogen</b> được hình thành giữa nguyên tử H (đã liên kết với một nguyên tử có độ âm điện lớn) với một nguyên tử khác (có độ âm điện lớn) còn cặp electron hoá trị chưa tham gia liên kết.','Bây giờ mình chốt khái niệm, các em ghi vào vở nhé. Liên kết hydrogen được hình thành giữa nguyên tử H, đã liên kết với một nguyên tử có độ âm điện lớn, với một nguyên tử khác cũng có độ âm điện lớn và còn cặp electron hoá trị chưa tham gia liên kết.'),
+d('y','Cách vẽ: dùng <b>dấu ba chấm</b> ( ··· ) giữa hai nguyên tử. Ví dụ: O–H <b>···</b> O','Khi vẽ, liên kết cộng hoá trị vẽ bằng gạch liền. Liên kết hydrogen vẽ bằng dấu ba chấm. Các em đừng vẽ gạch liền cho liên kết hydrogen, sẽ bị trừ điểm đấy.'),
+d('h2','c) Điều kiện cần và đủ để có liên kết hydrogen','Vậy khi nào thì có liên kết hydrogen? Sách nêu hai điều kiện. Phải có đủ cả hai, thiếu một cũng không được.'),
+d('y','<b>Điều kiện 1:</b> H phải liên kết trực tiếp với nguyên tử có độ âm điện lớn như F, O, N...','Điều kiện một: H phải gắn trực tiếp với nguyên tử có độ âm điện lớn như F, O, N. Chỉ khi đó H mới đủ dương để đi hút bạn khác.'),
+d('y','<b>Điều kiện 2:</b> Nguyên tử F, O, N... liên kết với H phải còn ít nhất <b>một cặp electron hoá trị chưa liên kết</b>','Điều kiện hai: nguyên tử F, O, N đó phải còn ít nhất một cặp electron hoá trị chưa liên kết. Thầy ví như phích cắm và ổ cắm. H hơi dương là phích cắm. Cặp electron còn rảnh là ổ cắm. Có đủ cả hai thì mới cắm vào được.'),
+d('meo','<span class="nhan">Mẹo nhớ nhanh</span>Muốn có liên kết hydrogen, hãy gọi <b>“FON”</b>: H phải gắn với <b>F, O</b> hoặc <b>N</b>','Mẹo nhớ nhanh đây. Ba chữ F, O, N ghép lại đọc là phôn, nghĩa là điện thoại. Muốn các phân tử nối máy với nhau thì phải gọi phôn. Thấy H gắn với F, O hoặc N thì nghĩ ngay tới liên kết hydrogen.'),
+d('ve',()=>hinh([chuoi(0),'a) Giữa các phân tử cùng loại: nước với nước'],[chuoi(1),'b) Giữa các phân tử khác loại: nước với HF']),'Hình 13.2 cho thấy hai kiểu. Kiểu a, các phân tử cùng loại nối nhau, như nước với nước. Kiểu b, các phân tử khác loại nối nhau, như nước với HF. Miễn đủ hai điều kiện là nối được, không cần cùng loại.'),
+hoi('Giữa các phân tử của chất nào có liên kết hydrogen?','Câu hỏi nhanh. Giữa các phân tử của chất nào sau đây có liên kết hydrogen? Các em nhớ gọi phôn nhé.',[
+ ['CH4','Trong CH4, H gắn với C. C không nằm trong nhóm F, O, N nên H không đủ dương. Em thử lại nhé.'],
+ ['H2S','H gắn với S. Độ âm điện của S chỉ khoảng 2,58, hơn H rất ít, nên không tạo được liên kết hydrogen đáng kể. Em chọn lại nhé.'],
+ ['H2','Hai nguyên tử H giống hệt nhau, không bên nào kéo lệch electron. Em tìm chất có F, O hoặc N nhé.'],
+ ['NH3','H gắn với N, và N còn một cặp electron chưa liên kết. Đủ cả hai điều kiện rồi.',1]])
+]},
+{ten:'II.2. Ảnh hưởng của liên kết hydrogen tới nước',trang:'SGK trang 65',doan:[
+d('h1','','Hiểu liên kết hydrogen rồi, giờ mình xem nó đã làm cho nước đặc biệt như thế nào.'),
+d('kn','Liên kết hydrogen làm <b>tăng</b> nhiệt độ nóng chảy, nhiệt độ sôi của nước.','Ý chính chỉ một câu: liên kết hydrogen làm tăng nhiệt độ nóng chảy và nhiệt độ sôi của nước. Nhiệt độ nóng chảy là nhiệt độ mà chất rắn tan thành lỏng, như viên đá tan ở 0 °C.'),
+d('ve','<div class="bangso"><table><caption>Bảng 13.1. Nhiệt độ nóng chảy và nhiệt độ sôi một số chất</caption><thead><tr><th></th><th>H2O</th><th>H2S</th><th>CH4</th></tr></thead><tbody><tr><th>Nóng chảy (°C)</th><td>0</td><td>−85,6</td><td>−182,5</td></tr><tr><th>Sôi (°C)</th><td>100</td><td>−60,75</td><td>−161,58</td></tr></tbody></table></div><span class="nhan">Lưu ý: nhiệt độ sôi của H2S ở trang 64 ghi −60,28 °C, ở bảng này ghi −60,75 °C. Hai số rất gần nhau, không ảnh hưởng kết luận.</span>','Các em nhìn bảng 13.1, đọc theo hàng ngang. Hàng nhiệt độ nóng chảy: nước là 0, H2S là âm 85,6, CH4 là âm 182,5. Hàng nhiệt độ sôi: nước là 100, hai chất kia đều âm rất sâu.'),
+d('y','Khối lượng phân tử: H2O = 18; H2S = 34; CH4 = 16','Có một điều lạ. Phân tử nước nặng 18, còn H2S nặng tới 34. Thông thường, phân tử nặng hơn thì khó bay hơi hơn. Vậy mà H2S lại sôi ở nhiệt độ thấp hơn nước rất nhiều.'),
+d('y','H2O <b>có</b> liên kết hydrogen giữa các phân tử; H2S và CH4 <b>không có</b>','Lý do nằm ở liên kết hydrogen. Các phân tử nước nắm tay nhau bằng liên kết hydrogen. Còn H2S và CH4 thì không có. Muốn nước sôi, ta phải tốn thêm nhiệt để gỡ những cái nắm tay đó ra.'),
+d('meo','<span class="nhan">Mẹo nhớ nhanh</span>Có liên kết hydrogen → “nắm tay chặt” → <b>nóng chảy và sôi ở nhiệt độ cao hơn</b>','Mẹo nhớ nhanh: có liên kết hydrogen là nắm tay chặt. Nắm tay chặt thì khó tách. Khó tách thì nhiệt độ sôi cao hơn. Các em nhẩm lại một lần nhé.'),
+d('h2','Em có biết: vì sao nước đá nổi?','Bây giờ là phần Em có biết, trả lời một chuyện ai cũng từng thấy: vì sao viên đá lại nổi trong ly nước?'),
+d('ve',()=>hinh([h_da,'Một phân tử nước (ở giữa) tạo 4 liên kết hydrogen, xếp thành tứ diện. Hình vẽ giản lược, không vẽ hết H của các phân tử xung quanh.']),'Nhìn phân tử nước ở giữa. Nguyên tử O có hai cặp electron còn rảnh, nên nhận được hai liên kết hydrogen. Hai nguyên tử H của nó lại tạo thêm hai liên kết nữa. Hai cộng hai, tất cả là bốn liên kết hydrogen.'),
+d('biet','<span class="nhan">Em có biết</span>4 phân tử xung quanh xếp thành <b>hình tứ diện</b> (khối chóp có 4 đỉnh). Cấu trúc này khá <b>“rỗng”</b> → nước đá nhẹ hơn nước lỏng → <b>nổi</b>.','Bốn phân tử xung quanh xếp thành hình tứ diện, tức là khối chóp có bốn đỉnh, giống hộp sữa giấy hình tam giác. Xếp kiểu này để lại nhiều khoảng trống bên trong. Cùng một thể tích thì nước đá nhẹ hơn nước lỏng, nên đá nổi lên.'),
+d('biet','<span class="nhan">Em có biết</span>0 °C → 4 °C: khối lượng riêng của nước <b>tăng dần</b><br>Trên 4 °C: khối lượng riêng <b>giảm</b>','Khi nhiệt độ tăng từ 0 đến 4 °C, một phần các khối tứ diện bị phá vỡ. Phân tử xích lại gần nhau hơn, nên nước nặng dần lên. Khối lượng riêng nghĩa là khối lượng của một đơn vị thể tích. Trên 4 °C, các phân tử lại xa nhau ra, khối lượng riêng giảm.'),
+d('y','Liên hệ: chai nước đầy bỏ ngăn đá dễ bị <b>phồng, nứt</b>','Vì thế, các em đừng bỏ chai nước đầy, nhất là chai thuỷ tinh, vào ngăn đá. Nước đông lại sẽ chiếm nhiều chỗ hơn và làm nứt chai, rất nguy hiểm.'),
+d('biet','<span class="nhan">Vai trò khác của liên kết hydrogen</span>– Giúp nước <b>dâng lên</b> trong mao quản của rễ cây, đi tới thân và lá<br>– Nước góp phần <b>điều hoà nhiệt độ</b> Trái Đất<br>– Tạo <b>cấu trúc xoắn</b> của protein, carbohydrate, nucleic acid','Liên kết hydrogen còn giúp nước dâng lên trong những ống rất nhỏ ở rễ cây, gọi là mao quản, để đi tới tận ngọn lá. Nước cũng giúp điều hoà nhiệt độ Trái Đất. Và ngay trong cơ thể ta, nó giữ cho protein, carbohydrate và nucleic acid có dạng xoắn để làm đúng việc của mình.'),
+hoi('Vì sao H2O sôi ở nhiệt độ cao hơn H2S rất nhiều, dù phân tử H2O nhẹ hơn?','Câu hỏi nhanh. Vì sao nước sôi ở nhiệt độ cao hơn H2S rất nhiều, dù phân tử nước nhẹ hơn?',[
+ ['Vì giữa các phân tử H2O có liên kết hydrogen','Phân tử nước giữ nhau bằng liên kết hydrogen, nên cần nhiều nhiệt hơn mới tách ra được. H2S thì không có liên kết này.',1],
+ ['Vì nước có nhiều nguyên tử hơn','Cả hai phân tử đều có ba nguyên tử mà. Em nghĩ xem các phân tử nước nắm tay nhau bằng gì nhé.'],
+ ['Vì liên kết O–H trong phân tử phải đứt ra khi nước sôi','Khi sôi, liên kết cộng hoá trị O–H không đứt. Chỉ có lực giữa các phân tử bị thắng thôi. Em thử lại nhé.']])
+]},
+{ten:'Luyện tập: Câu 1 và Câu 2 SGK',trang:'SGK trang 66',doan:[
+d('h1','','Mình cùng làm hai câu hỏi trong sách nhé. Với mỗi câu, thầy trò mình đi đủ bốn bước: đề hỏi gì, gợi ý cách nghĩ, trình bày lời giải, rồi chốt đáp án.'),
+d('h2','Câu 1','Bắt đầu với câu một.'),
+d('sgk','<span class="nhan">Câu 1 (SGK trang 66)</span>Vẽ sơ đồ biểu diễn liên kết hydrogen giữa:<br>a) hai phân tử hydrogen fluoride (HF).<br>b) phân tử hydrogen fluoride (HF) và phân tử ammonia (NH3).','Đề bài: vẽ sơ đồ biểu diễn liên kết hydrogen giữa, a, hai phân tử HF. b, phân tử HF và phân tử NH3.'),
+d('b1','Vẽ các phân tử, rồi nối chúng bằng dấu ba chấm ( ··· ) <b>đúng chỗ</b>.','Bước một, đề hỏi gì? Đề yêu cầu vẽ các phân tử, rồi nối chúng bằng dấu ba chấm. Điểm quan trọng là phải nối đúng chỗ.'),
+d('b2','Tìm <b>phích cắm</b>: H gắn với F, O, N.<br>Tìm <b>ổ cắm</b>: F, O, N còn cặp electron chưa liên kết.','Bước hai, cách nghĩ. Ta đi tìm phích cắm và ổ cắm. Phích cắm là H gắn với F, O, N. Ổ cắm là F, O, N còn cặp electron chưa liên kết. F trong HF còn ba cặp. N trong NH3 còn một cặp.'),
+d('b3',()=>'a) H–F <b>···</b> H–F'+hinh([h_1a]),'Bước ba, trình bày. Câu a: viết phân tử HF thứ nhất, chừa một khoảng, rồi viết phân tử HF thứ hai theo cùng chiều. Đặt dấu ba chấm giữa F của phân tử này và H của phân tử kia.'),
+d('b3',()=>'b) F–H <b>···</b> NH3'+hinh([h_1b]),'Câu b: H trong HF rất dương vì F kéo electron khoẻ nhất. N trong NH3 thì có sẵn một cặp electron còn rảnh. Vậy ta nối H của HF với N của NH3 bằng dấu ba chấm. Đây là cách nối bền nhất.'),
+d('b4','a) H–F ··· H–F &nbsp; b) F–H ··· NH3<br><b>Lỗi hay gặp:</b> nối H với H; vẽ gạch liền thay cho dấu ba chấm; quên cặp electron trên N, F.','Bước bốn, chốt lại. Câu a là F của phân tử này nối với H của phân tử kia. Câu b là H của HF nối với N của NH3. Lỗi hay gặp là nối H với H. Hai đầu cùng dương thì đẩy nhau, không nối được đâu các em nhé.'),
+d('h2','Câu 2','Làm tốt lắm. Giờ sang câu hai, câu này rất hay ra trong bài kiểm tra.'),
+d('sgk','<span class="nhan">Câu 2 (SGK trang 66)</span>Những nguyên tử hydrogen nào trong phân tử ethanol (CH3CH2OH) <b>không</b> tham gia vào liên kết hydrogen? Vì sao?','Đề bài: những nguyên tử hydrogen nào trong phân tử ethanol không tham gia vào liên kết hydrogen? Vì sao? Ethanol chính là cồn, có trong nước rửa tay khô.'),
+d('b1','Tìm các nguyên tử H <b>không</b> tạo được liên kết hydrogen, và giải thích lý do.','Bước một, đề hỏi gì? Các em gạch chân chữ không. Đề hỏi những H không tham gia, và còn phải giải thích vì sao.'),
+d('b2',()=>'Vẽ rõ từng nguyên tử, xem mỗi H <b>gắn với ai</b>.'+hinh([h_eth,'Ethanol: 5 H gắn với C (mờ), 1 H gắn với O (khoanh vàng)']),'Bước hai, cách nghĩ. Ta vẽ phân tử ra cho rõ rồi hỏi từng H: em đang gắn với ai? Đếm trên hình, có ba H ở nhóm CH3, hai H ở nhóm CH2, đều gắn với C. Chỉ có một H gắn với O.'),
+d('b3','– 3 H (nhóm CH3) + 2 H (nhóm CH2) = <b>5 H liên kết với C</b>.<br>– Độ âm điện của C (2,55) chỉ hơn H (2,2) rất ít → liên kết C–H gần như không phân cực → H <b>không đủ dương</b>.<br>– H trong nhóm OH gắn với O → đủ điều kiện, có tham gia.','Bước ba, trình bày. Ba H của nhóm CH3 cộng hai H của nhóm CH2 là năm H, đều liên kết với C. Độ âm điện của C là 2,55, chỉ hơn H một chút. Vì vậy liên kết giữa C và H gần như không phân cực, H không đủ dương để tạo liên kết hydrogen. Còn H trong nhóm OH gắn với O thì đủ điều kiện.'),
+d('b4','<b>5 nguyên tử H liên kết với C</b> không tham gia, vì C có độ âm điện không đủ lớn.<br><b>Lỗi hay gặp:</b> thấy phân tử có O là kết luận mọi H đều tham gia.','Bước bốn, chốt đáp án: năm nguyên tử H liên kết với C không tham gia liên kết hydrogen, vì độ âm điện của C không đủ lớn. Lỗi hay gặp là thấy phân tử có O thì cho rằng mọi H đều tham gia. Nhớ xem H gắn trực tiếp với ai nhé.'),
+hoi('Phân tử methanol (CH3OH) có mấy nguyên tử H có thể tham gia liên kết hydrogen qua vai trò “phích cắm” (H δ+)?','Mình thử làm tương tự nhé. Phân tử methanol, công thức CH3OH, có mấy nguyên tử H đủ dương để tạo liên kết hydrogen?',[
+ ['4 nguyên tử','Có bốn H tất cả, nhưng ba H trong đó gắn với C nên không đủ dương. Em đếm lại số H gắn với O nhé.'],
+ ['1 nguyên tử','Chỉ có H của nhóm OH gắn trực tiếp với O. Ba H của nhóm CH3 gắn với C nên không tham gia.',1],
+ ['3 nguyên tử','Ba H đó gắn với C, mà C không thuộc nhóm F, O, N. Em nhìn sang nhóm OH nhé.']])
+]},
+{ten:'III.1. Khái niệm tương tác van der Waals',trang:'SGK trang 66',doan:[
+d('h1','','Các em đã đi được hơn nửa bài rồi, giỏi lắm. Giờ mình sang mục ba: tương tác van der Waals. Tên này là tên một nhà vật lí người Hà Lan.'),
+d('y','Ở nhiệt độ phòng: fluorine (F2), chlorine (Cl2) là <b>chất khí</b>; bromine (Br2) là <b>chất lỏng</b>','Fluorine, chlorine, bromine đều là phân tử không phân cực. Nghĩa là hai đầu giống nhau, không có đầu âm đầu dương cố định. Ở nhiệt độ phòng, fluorine và chlorine là khí, nhưng bromine lại là chất lỏng.'),
+d('y','Br2 ở thể lỏng → giữa các phân tử phải có một <b>lực hút yếu</b> giữ chúng lại','Đã ở thể lỏng thì các phân tử phải níu nhau lại, nếu không chúng đã bay đi mất. Vậy giữa các phân tử bromine có một lực hút yếu. Lực đó gọi là tương tác van der Waals.'),
+d('y','Khí hiếm (neon, argon...) tồn tại dạng nguyên tử độc lập, nhưng ở nhiệt độ thấp vẫn <b>hoá lỏng</b> được → cũng nhờ tương tác van der Waals','Khí hiếm như neon, argon thì sống rất độc lập, từng nguyên tử đứng một mình. Thế mà làm lạnh đủ sâu, chúng vẫn hoá lỏng được. Nghĩa là giữa các nguyên tử ấy cũng có lực hút yếu, cũng là tương tác van der Waals.'),
+d('kn','<span class="nhan">Khái niệm</span><b>Tương tác van der Waals</b> là tương tác tĩnh điện lưỡng cực – lưỡng cực giữa các nguyên tử hay phân tử.','Ta ghi khái niệm. Tương tác van der Waals là tương tác tĩnh điện lưỡng cực, lưỡng cực giữa các nguyên tử hay phân tử. Nghe khó phải không? Thầy giải thích từng chữ ngay đây.'),
+d('kn','<span class="nhan">Giải nghĩa</span><b>Lưỡng cực</b>: có hai đầu, một đầu hơi âm (δ−), một đầu hơi dương (δ+).<br><b>Tĩnh điện</b>: lực hút giữa điện tích âm và điện tích dương.','Lưỡng cực nghĩa là có hai đầu: một đầu hơi âm, một đầu hơi dương, giống thanh nam châm có hai cực. Tĩnh điện là lực giữa các điện tích, trái dấu thì hút nhau. Như khi các em chà thước nhựa lên tóc rồi hút được giấy vụn.'),
+d('h2','Em có biết: lưỡng cực từ đâu mà có?','Nhưng phân tử không phân cực thì lấy đâu ra hai đầu âm dương? Chỗ này thú vị lắm, các em nhìn hình nhé.'),
+d('ve',()=>hinh([khung(230,100,may(115,50),'Đám mây electron phân bố đều'),'① Electron phân bố đều: chưa có lưỡng cực']),'Ban đầu, các electron, là những chấm xanh, phân bố đều quanh hạt nhân màu hồng ở giữa. Lúc này nguyên tử chưa có đầu âm hay đầu dương.'),
+d('ve',()=>hinh([khung(230,150,may(115,90,1),'Electron dồn về một phía'),'② Electron dồn về một phía: lưỡng cực tạm thời']),'Nhưng electron luôn chuyển động. Có những khoảnh khắc chúng dồn về một phía. Giống như xe buýt phanh gấp, hành khách dồn hết về phía trước. Phía đông electron thành δ−, phía vắng thành δ+. Ta gọi đó là lưỡng cực tạm thời, vì nó chỉ tồn tại trong chốc lát.'),
+d('ve',()=>hinh([khung(340,150,may(75,90,1)+may(265,90,1)+mt(128,90,162)+mt(212,90,178),'Hai lưỡng cực hút nhau'),'③ Lưỡng cực này tạo ra lưỡng cực ở nguyên tử bên cạnh, rồi chúng hút nhau (theo Hình 13.4)']),'Lưỡng cực này lại làm nguyên tử bên cạnh cũng lệch theo. Đầu δ− của bạn này nằm cạnh đầu δ+ của bạn kia, thế là chúng hút nhau. Đó chính là tương tác van der Waals.'),
+d('biet','<span class="nhan">Em có biết</span>Chất cộng hoá trị <b>phân cực</b> có sẵn lưỡng cực → tương tác van der Waals thể hiện rõ.<br>Khí hiếm, chất <b>không phân cực</b> → có lưỡng cực <b>tạm thời</b>.','Tóm lại: chất phân cực thì có sẵn hai đầu âm dương, nên tương tác van der Waals thể hiện rõ. Khí hiếm và chất không phân cực thì nhờ lưỡng cực tạm thời. Vì vậy tương tác van der Waals có ở mọi phân tử.'),
+d('meo','<span class="nhan">Mẹo nhớ nhanh</span>Liên kết hydrogen: <b>kén chọn</b> (cần H gắn với F, O, N).<br>Tương tác van der Waals: <b>ai cũng có</b>, nhưng yếu.','Mẹo nhớ nhanh: liên kết hydrogen thì kén chọn, phải có H gắn với F, O, N. Còn tương tác van der Waals thì ai cũng có, nhưng yếu.'),
+hoi('Vì sao argon là khí hiếm, nguyên tử đứng riêng lẻ, mà vẫn hoá lỏng được ở nhiệt độ thấp?','Câu hỏi nhanh. Vì sao argon là khí hiếm, nguyên tử đứng riêng lẻ, mà vẫn hoá lỏng được khi rất lạnh?',[
+ ['Vì các nguyên tử argon góp chung electron với nhau','Góp chung electron là liên kết cộng hoá trị. Argon đã đủ 8 electron lớp ngoài cùng nên không cần làm thế. Em thử lại nhé.'],
+ ['Vì giữa các nguyên tử argon có liên kết hydrogen','Argon không có nguyên tử H nào cả, nên không thể có liên kết hydrogen. Em nghĩ tới loại lực mà ai cũng có nhé.'],
+ ['Vì giữa các nguyên tử argon có tương tác van der Waals','Nhờ lưỡng cực tạm thời, các nguyên tử argon hút nhau rất yếu. Khi đủ lạnh, lực yếu ấy cũng giữ được chúng ở thể lỏng.',1]])
+]},
+{ten:'III.2. Ảnh hưởng tới nhiệt độ nóng chảy, nhiệt độ sôi',trang:'SGK trang 66, 67',doan:[
+d('h1','','Tương tác van der Waals yếu, nhưng cộng dồn lại thì ảnh hưởng không nhỏ. Mình xem hai ví dụ trong sách.'),
+d('kn','Tương tác van der Waals <b>làm tăng</b> nhiệt độ nóng chảy và nhiệt độ sôi của các chất.','Ý chính trước nhé. Tương tác van der Waals làm tăng nhiệt độ nóng chảy và nhiệt độ sôi của các chất. Lực càng mạnh, nhiệt độ càng cao. Vẫn là câu nắm tay càng chặt thì càng khó tách.'),
+d('h2','Ví dụ 1: Dãy halogen, càng nhiều electron càng hút mạnh','Ví dụ một là dãy halogen, gồm fluorine, chlorine, bromine và iodine.'),
+d('ve','<div class="bangso"><table><caption>Bảng 13.2. Nhiệt độ nóng chảy, nhiệt độ sôi tăng khi tương tác van der Waals tăng</caption><thead><tr><th>Halogen</th><th>F2</th><th>Cl2</th><th>Br2</th><th>I2</th></tr></thead><tbody><tr><th>Khối lượng mol (g/mol)</th><td>38,0</td><td>70,9</td><td>159,8</td><td>253,8</td></tr><tr><th>Tổng số electron</th><td>18</td><td>34</td><td>70</td><td>106</td></tr><tr><th>Sôi (°C)</th><td>−188,1</td><td>−34,1</td><td>59,2</td><td>185,5</td></tr><tr><th>Nóng chảy (°C)</th><td>−219,6</td><td>−101,0</td><td>−7,3</td><td>113,6</td></tr></tbody></table></div>','Đây là bảng 13.2. Các em đọc từ trái sang phải, từ F2 đến I2. Tổng số electron tăng: 18, 34, 70, rồi 106. Nhiệt độ sôi cũng tăng theo: âm 188,1, rồi âm 34,1, rồi 59,2, và cuối cùng là 185,5 °C.'),
+d('y','Số electron tăng → tương tác van der Waals tăng → nhiệt độ nóng chảy, nhiệt độ sôi <b>tăng</b>','Vì sao vậy? Càng nhiều electron thì đám mây electron càng dễ bị lệch, lưỡng cực tạm thời càng mạnh. Như chuyến xe càng đông khách, khi phanh gấp thì dồn càng mạnh. Lực hút tăng, nên nhiệt độ nóng chảy và nhiệt độ sôi tăng.'),
+d('y','Vì vậy ở nhiệt độ phòng (25 °C): F2, Cl2 <b>khí</b> → Br2 <b>lỏng</b> → I2 <b>rắn</b>','Giờ mình hiểu câu chuyện lúc nãy rồi. Ở 25 °C, F2 và Cl2 đã sôi từ lâu nên là khí. Br2 đã chảy nhưng chưa sôi, nên là lỏng. Còn I2 chưa nóng chảy, nên là chất rắn.'),
+d('h2','Ví dụ 2: Pentane và neopentane, tiếp xúc nhiều thì hút mạnh','Ví dụ hai là pentane và neopentane. Hai chất này có cùng công thức C5H12, nhưng nhiệt độ sôi lại khác nhau.'),
+d('kn','<span class="nhan">Hiểu từ này trước đã</span><b>Đồng phân</b>: các chất cùng công thức phân tử, nhưng nguyên tử sắp xếp khác nhau.','Các chất có cùng công thức nhưng sắp xếp khác nhau gọi là đồng phân. Như cùng năm miếng xếp hình, bạn này xếp thành hàng dài, bạn kia xếp thành cụm tròn.'),
+d('ve',()=>hinh([chuaNhanh[0],'Pentane: mạch không nhánh, sôi ở <b>36 °C</b>'],[neo,'Neopentane: mạch nhánh, sôi ở <b>9,5 °C</b>']),'Đường lượn sóng vàng là chỗ hai phân tử tiếp xúc. Pentane mạch dài, nằm sát nhau được nhiều điểm. Neopentane co tròn như quả bóng, chỉ chạm nhau ở vài điểm.'),
+d('y','Pentane có <b>diện tích tiếp xúc lớn hơn</b> → tương tác van der Waals mạnh hơn → sôi ở nhiệt độ cao hơn (36 °C &gt; 9,5 °C)','Giống miếng khoá dán trên giày: dán cả miếng thì rất chắc, dán mỗi một góc thì giật nhẹ là bung. Pentane tiếp xúc nhiều hơn, hút nhau mạnh hơn, nên cần nhiều nhiệt hơn để tách. Vì vậy pentane sôi ở 36 °C, cao hơn neopentane là 9,5 °C.'),
+d('biet','<span class="nhan">Em có biết</span>Khối lượng phân tử tăng → tương tác van der Waals tăng. Polyethene (phân tử rất lớn) là <b>chất rắn</b>, còn ethene là <b>chất khí</b> ở điều kiện thường.','Em có biết: khi khối lượng phân tử tăng thì tương tác van der Waals cũng tăng. Ethene là phân tử nhỏ, nên là chất khí. Nối rất nhiều ethene lại thành polyethene, loại nhựa làm túi ni lông, thì thành chất rắn.'),
+d('meo','<span class="nhan">Mẹo nhớ nhanh</span>Van der Waals mạnh khi phân tử: <b>TO</b> (nhiều electron) và <b>DÀI</b> (ít nhánh, tiếp xúc nhiều)','Mẹo nhớ nhanh chỉ có hai chữ: to và dài. Phân tử to, nhiều electron, thì hút mạnh. Phân tử dài, ít nhánh, tiếp xúc nhiều, cũng hút mạnh.'),
+hoi('Sắp xếp nhiệt độ sôi theo chiều tăng dần: Br2, F2, I2, Cl2','Câu hỏi nhanh. Cách sắp xếp nào đúng theo chiều nhiệt độ sôi tăng dần? Các em nhớ mẹo phân tử to nhé.',[
+ ['F2, Cl2, Br2, I2','Số electron tăng từ 18, 34, 70 đến 106, nên lực hút tăng và nhiệt độ sôi tăng dần.',1],
+ ['I2, Br2, Cl2, F2','Em đã xếp ngược rồi, đây là chiều giảm dần. Đề hỏi tăng dần, nên chất ít electron nhất đứng trước nhé.'],
+ ['Br2, F2, I2, Cl2','Thứ tự này chưa theo quy luật nào. Em nhìn lại hàng tổng số electron trong bảng 13.2 nhé.']])
+]},
+{ten:'Luyện tập: Câu 3 SGK và câu hỏi mở đầu',trang:'SGK trang 64, 67',doan:[
+d('h1','','Mình vận dụng ngay với câu ba trong sách, rồi quay lại trả lời câu hỏi mở đầu còn nợ từ đầu giờ.'),
+d('h2','Câu 3','Câu ba này giống hệt ví dụ pentane vừa rồi, nên các em sẽ làm được thôi.'),
+d('sgk','<span class="nhan">Câu 3 (SGK trang 67)</span>Hãy giải thích sự khác nhau về nhiệt độ sôi của butane và isobutane.','Đề bài: hãy giải thích sự khác nhau về nhiệt độ sôi của butane và isobutane. Đây là hai chất có trong bình gas nhà mình.'),
+d('b1','Chất nào sôi ở nhiệt độ cao hơn, và <b>vì sao</b>?','Bước một, đề hỏi gì? Đề muốn biết chất nào có nhiệt độ sôi cao hơn, và quan trọng nhất là vì sao.'),
+d('b2','Hai chất cùng công thức <b>C4H10</b> → số electron bằng nhau → phải so <b>hình dạng</b>.','Bước hai, cách nghĩ. Butane và isobutane đều là C4H10, số electron bằng nhau, nên không so độ to được. Vậy ta so hình dạng: phân tử nào dài, phân tử nào co tròn?'),
+d('ve',()=>hinh([chuaNhanh[1],'Butane: mạch không nhánh'],[isob,'Isobutane: mạch có nhánh']),'Nhìn hình nhé. Butane là mạch không nhánh, nằm sát nhau dọc theo cả chiều dài. Isobutane có nhánh, gọn tròn hơn, nên ít chỗ chạm nhau hơn.'),
+d('b3','– Butane và isobutane là đồng phân, cùng công thức C4H10, đều không có liên kết hydrogen.<br>– Butane mạch không nhánh → diện tích tiếp xúc giữa các phân tử <b>lớn hơn</b>.<br>– Tương tác van der Waals giữa các phân tử butane <b>mạnh hơn</b> → cần nhiều năng lượng hơn để tách.','Bước ba, trình bày. Butane và isobutane cùng công thức C4H10, đều không có liên kết hydrogen. Butane có mạch không nhánh, nên diện tích tiếp xúc giữa các phân tử lớn hơn. Do đó tương tác van der Waals mạnh hơn, cần nhiều năng lượng hơn để tách các phân tử.'),
+d('b4','Butane sôi ở nhiệt độ <b>cao hơn</b> isobutane (khoảng −0,5 °C so với −11,7 °C).<br><b>Lỗi hay gặp:</b> viết “butane nặng hơn” (hai chất nặng bằng nhau); quên rằng −0,5 lớn hơn −11,7.','Bước bốn, chốt: butane có nhiệt độ sôi cao hơn isobutane. Thực tế, butane sôi ở khoảng âm 0,5 °C, còn isobutane khoảng âm 11,7 °C. Lưu ý: hai chất này nặng bằng nhau, đừng viết là butane nặng hơn. Và âm 0,5 lớn hơn âm 11,7 nhé.'),
+d('h2','Trả lời câu hỏi mở đầu','Còn nhớ câu hỏi đầu giờ không? Vì sao nước, H2S và CH4 có nhiệt độ sôi khác nhau? Giờ các em đủ sức trả lời rồi.'),
+d('b1','Giải thích vì sao H2O (100 °C) &gt; H2S (−60,28 °C) &gt; CH4 (−161,58 °C).','Bước một, đề hỏi gì? Ta cần giải thích vì sao nước sôi ở nhiệt độ cao nhất, rồi tới H2S, thấp nhất là CH4.'),
+d('b2','Hỏi theo thứ tự: ① Có <b>liên kết hydrogen</b> không? ② Nếu không, <b>van der Waals</b> ai mạnh hơn?','Bước hai, cách nghĩ. Các em luôn hỏi theo thứ tự. Thứ nhất, có liên kết hydrogen không? Thứ hai, nếu không có, thì tương tác van der Waals của chất nào mạnh hơn?'),
+d('b3','– H2O: có liên kết hydrogen → nhiệt độ sôi <b>cao nhất</b>.<br>– H2S và CH4: không có liên kết hydrogen, chỉ có van der Waals.<br>– H2S có 18 electron, phân tử phân cực; CH4 có 10 electron, không phân cực → van der Waals của H2S <b>mạnh hơn</b>.','Bước ba, trình bày. Nước có liên kết hydrogen nên nhiệt độ sôi cao nhất. H2S và CH4 chỉ có tương tác van der Waals. H2S có 18 electron và phân cực. CH4 chỉ có 10 electron và không phân cực. Vì vậy các phân tử H2S hút nhau mạnh hơn.'),
+d('b4','Nhiệt độ sôi: <b>H2O &gt; H2S &gt; CH4</b>, do lực giữa các phân tử giảm dần.<br><b>Lỗi hay gặp:</b> chỉ so khối lượng mà quên xét liên kết hydrogen trước.','Bước bốn, chốt: nhiệt độ sôi khác nhau vì lực giữa các phân tử khác nhau. Nước mạnh nhất, rồi H2S, rồi CH4. Lỗi hay gặp là chỉ so khối lượng mà quên xét liên kết hydrogen trước.'),
+hoi('Khi so sánh nhiệt độ sôi của hai chất có khối lượng phân tử gần nhau, em nên xét điều gì đầu tiên?','Câu hỏi nhanh. Khi so sánh nhiệt độ sôi của hai chất có khối lượng phân tử gần nhau, em nên xét điều gì đầu tiên?',[
+ ['Chất nào có tên dài hơn','Tên gọi không ảnh hưởng tới nhiệt độ sôi đâu. Em nhớ lại hai câu hỏi theo thứ tự ở bước hai nhé.'],
+ ['Chất nào có liên kết hydrogen giữa các phân tử','Khi khối lượng gần nhau, chất có liên kết hydrogen thường sôi ở nhiệt độ cao hơn rõ rệt.',1],
+ ['Liên kết cộng hoá trị trong phân tử chất nào bền hơn','Khi sôi, liên kết trong phân tử không đứt, nên ta không xét nó. Hãy xét lực giữa các phân tử nhé.']])
+]},
+{ten:'Tổng kết bài học',trang:'SGK trang 67',doan:[
+d('h1','','Các em đã học rất chăm chú. Mình cùng gói bài lại trong vài phút, đây cũng là phần các em nên học thuộc.'),
+d('kn','<span class="nhan">Em đã học 1</span><b>Liên kết hydrogen</b> hình thành giữa H (đã liên kết với nguyên tử có độ âm điện lớn) và một nguyên tử khác có độ âm điện lớn, còn cặp electron hoá trị chưa liên kết.','Điều thứ nhất. Liên kết hydrogen hình thành giữa H, đã gắn với nguyên tử có độ âm điện lớn, và một nguyên tử khác có độ âm điện lớn, còn cặp electron hoá trị chưa liên kết. Nhớ chữ phôn: F, O, N.'),
+d('kn','<span class="nhan">Em đã học 2</span>Liên kết hydrogen làm <b>tăng</b> nhiệt độ nóng chảy và nhiệt độ sôi của nước.','Điều thứ hai. Liên kết hydrogen làm tăng nhiệt độ nóng chảy và nhiệt độ sôi của nước.'),
+d('kn','<span class="nhan">Em đã học 3</span><b>Tương tác van der Waals</b> là tương tác tĩnh điện lưỡng cực – lưỡng cực giữa các phân tử hay nguyên tử.','Điều thứ ba. Tương tác van der Waals là tương tác tĩnh điện lưỡng cực, lưỡng cực, được hình thành giữa các phân tử hay nguyên tử.'),
+d('kn','<span class="nhan">Em đã học 4</span>Tương tác van der Waals làm <b>tăng</b> nhiệt độ nóng chảy và nhiệt độ sôi của các chất.','Điều thứ tư. Tương tác van der Waals cũng làm tăng nhiệt độ nóng chảy và nhiệt độ sôi của các chất.'),
+d('ve','<div class="bangso chuviet"><table><caption>So sánh hai loại tương tác</caption><thead><tr><th></th><th>Liên kết hydrogen</th><th>Van der Waals</th></tr></thead><tbody><tr><th>Có ở đâu</th><td>H gắn với F, O, N và có cặp electron chưa liên kết</td><td>Mọi phân tử, kể cả khí hiếm</td></tr><tr><th>Độ mạnh</th><td>Thường mạnh hơn van der Waals, yếu hơn cộng hoá trị</td><td>Yếu; tăng khi phân tử to, dài</td></tr><tr><th>Ảnh hưởng</th><td>Làm tăng nhiệt độ nóng chảy, sôi</td><td>Làm tăng nhiệt độ nóng chảy, sôi</td></tr></tbody></table></div>','Bảng so sánh này giúp các em không nhầm. Liên kết hydrogen thì kén chọn, thường mạnh hơn van der Waals, nhưng vẫn yếu hơn liên kết cộng hoá trị. Van der Waals thì ở đâu cũng có, và mạnh dần khi phân tử to và dài. Cả hai đều làm tăng nhiệt độ nóng chảy, nhiệt độ sôi.'),
+d('y','<b>Em có thể:</b> so sánh tính chất vật lí giữa các phân tử dựa vào hai loại tương tác này','Từ hôm nay, các em có thể so sánh tính chất vật lí giữa các phân tử, chỉ bằng hai câu hỏi: có liên kết hydrogen không, và van der Waals mạnh hay yếu.'),
+hoi('Phát biểu nào sau đây đúng?','Câu hỏi cuối cùng của bài. Phát biểu nào sau đây đúng? Các em đọc thật kĩ từng ý nhé.',[
+ ['Liên kết hydrogen bền hơn liên kết cộng hoá trị','Ngược lại rồi. Liên kết cộng hoá trị là phần cơ thể gắn liền, còn liên kết hydrogen chỉ là cái nắm tay. Em thử lại nhé.'],
+ ['Chỉ phân tử phân cực mới có tương tác van der Waals','Phân tử không phân cực và khí hiếm cũng có, nhờ lưỡng cực tạm thời. Em xem lại nhé.'],
+ ['Mọi chất chứa nguyên tử H đều có liên kết hydrogen','CH4 có tới bốn H mà vẫn không có liên kết hydrogen, vì H gắn với C. Em chọn lại nhé.'],
+ ['Pentane sôi ở nhiệt độ cao hơn neopentane vì diện tích tiếp xúc giữa các phân tử lớn hơn','Mạch dài thì tiếp xúc nhiều, van der Waals mạnh hơn, nên sôi ở nhiệt độ cao hơn.',1]]),
+d('kn','<span class="nhan">Việc về nhà</span>1. Học thuộc 4 ý “Em đã học”.<br>2. Tự vẽ lại Hình 13.1 và sơ đồ H–F ··· H–F.<br>3. Làm lại Câu 1, 2, 3 SGK mà không nhìn lời giải.','Về nhà, các em học thuộc bốn ý vừa rồi, tự vẽ lại hình 13.1, và làm lại ba câu hỏi trong sách mà không nhìn lời giải. Chỗ nào quên thì bấm vào dòng đó trên bảng để nghe lại. Thầy cảm ơn các em. Chúc các em học thật vui, hẹn gặp lại!')
+]}];
+
+/* ============ 3. CHỮ VIẾT VÀ CÁCH ĐỌC ============ */
+const $=i=>document.getElementById(i);
+// H2O → H₂O, δ+ → δ⁺ (bỏ qua phần nằm trong thẻ HTML)
+const viet=s=>s.replace(/(<[^>]*>)|([A-Z][a-z]?)(\d+)|δ([+−])/g,(m,the,a,n,x)=>the||(n?`${a}<sub>${n}</sub>`:`δ<sup>${x}</sup>`));
+// Từ khó → cách đọc cho giọng máy
+const TU={'van der Waals':'Van đơ Van',hydrogen:'hai đrô gien',oxygen:'ốc xi gien',fluoride:'phlo rai',fluorine:'phlo rin',chlorine:'clo rin',bromine:'brô min',iodine:'ai ô đin',halogen:'ha lô gien',ammonia:'a mô ni a',methane:'mê tan',methanol:'mê ta non',ethanol:'e ta non',ethene:'e ten',polyethene:'pô li e ten',pentane:'pen tan',neopentane:'nê ô pen tan',butane:'bu tan',isobutane:'ai xô bu tan',electron:'ê lếch trôn',neon:'nê ông',argon:'a gông',protein:'prô tê in',carbohydrate:'các bô hai đrát','nucleic acid':'nu clê ích a xít',gas:'ga','bi-ô-ga':'bi ô ga','đen-ta':'đen ta'};
+const CT={CH3CH2OH:'xê hát ba, xê hát hai, ô hát',CH3OH:'xê hát ba ô hát',C5H12:'xê năm hát mười hai',C4H10:'xê bốn hát mười',H2O:'hát hai ô',H2S:'hát hai ét',NH3:'en hát ba',CH4:'xê hát bốn',CH3:'xê hát ba',CH2:'xê hát hai',HF:'hát ép',OH:'ô hát',H2:'hát hai',F2:'ép hai',Cl2:'xê lờ hai',Br2:'bê rờ hai',I2:'i hai',H:'hát',F:'ép',O:'ô',N:'en',C:'xê',S:'ét',B:'bê',D:'đê',SGK:'sách giáo khoa'};
+const bo=(o,f)=>new RegExp(`(^|[^\\p{L}\\p{N}])(${Object.keys(o).sort((a,b)=>b.length-a.length).join('|')})(?![\\p{L}\\p{N}])`,f);
+const R1=bo(TU,'giu'),R2=bo(CT,'gu'),TUthuong=Object.fromEntries(Object.entries(TU).map(([k,v])=>[k.toLowerCase(),v]));
+const doc=s=>s.replace(/°C/g,'độ xê').replace(/δ\+/g,'đen ta dương').replace(/δ−/g,'đen ta âm').replace(/δ/g,'đen ta').replace(/−(?=\d)/g,'âm ').replace(/[–“”]/g,' ')
+  .replace(R1,(m,a,b)=>a+TUthuong[b.toLowerCase()]).replace(R2,(m,a,b)=>a+CT[b]).replace(/\s+/g,' ').trim();
+// Chia lời giảng thành các lượt đọc ngắn: ngắt ở dấu câu, rồi dấu phẩy, cuối cùng mới tới khoảng trắng
+const chia=(s,max)=>{
+  const cat=(t,muc)=>{if(doc(t).length<=max||muc>2)return[t];
+    const p=t.replace([/([.!?…])\s+/g,/([,:;])\s+/g,/(\s)(?=\S)/g][muc],muc<2?'$1\u0001':'\u0001').split('\u0001'),r=[];let g='';
+    for(const x of p){const y=g?g+' '+x:x;if(g&&doc(y).length>max){r.push(g);g=x}else g=y}
+    if(g)r.push(g);return r.flatMap(x=>cat(x,muc+1))};
+  return cat(s.trim(),0)};
+
+/* ============ 4. DỰNG BẢNG ============ */
+const DOAN=[];BAI.forEach((p,k)=>p.doan.forEach(x=>{x.phan=k;x.i=DOAN.length;DOAN.push(x)}));
+const NB={b1:'Bước 1: Đề hỏi gì?',b2:'Bước 2: Cách nghĩ',b3:'Bước 3: Trình bày',b4:'Bước 4: Chốt đáp án'};
+const chuCai='ABCD';
+$('bangViet').innerHTML=DOAN.map(x=>{
+  const n=viet(typeof x.noiDungBang=='function'?x.noiDungBang():x.noiDungBang);
+  if(x.loai=='hoi')return `<section class="hoi" id="d${x.i}" data-i="${x.i}" hidden><h4>Câu hỏi nhanh</h4><p>${n}</p><div class="chon">${x.chon.map((c,k)=>`<button data-c="${chuCai[k]}" data-k="${k}"><span>${viet(c[0])}</span></button>`).join('')}</div><div class="gt" aria-live="polite"></div><button class="nghe">Nghe lại câu hỏi</button></section>`;
+  const p=BAI[x.phan];
+  const trong=x.loai=='h1'?`<small>Phần ${x.phan+1}/${BAI.length} · ${p.trang}</small><h2>${p.ten}</h2>`:x.loai=='h2'?`<h3>${n}</h3>`:NB[x.loai]?`<em>${NB[x.loai]}</em><div>${n}</div>`:n;
+  return `<div class="d ${NB[x.loai]?'buoc':x.loai}" id="d${x.i}" data-i="${x.i}" tabindex="0" role="button" title="Bấm để nghe lại từ đây" hidden>${trong}</div>`}).join('')+'<div id="ketQua" hidden></div>';
+$('mucLuc').querySelector('ol').innerHTML=DOAN.filter(x=>x.loai=='h1'||x.loai=='h2').map(x=>`<li><button class="${x.loai=='h1'?'muc':'con'}" data-i="${x.i}">${x.loai=='h1'?`<i>${x.phan+1}</i><span>${BAI[x.phan].ten}</span>`:`<span>${viet(x.noiDungBang)}</span>`}</button></li>`).join('');
+$('thanh').max=DOAN.length-1;
+
+/* ============ 5. TRẠNG THÁI ============ */
+const KHOA='hoa10-bai13';let luu={};try{luu=JSON.parse(localStorage.getItem(KHOA))||{}}catch{}
+let cur=Math.min(luu.cur|0,DOAN.length-1),xaNhat=Math.min(luu.xa|0,DOAN.length-1),tt='nghi'; // nghi | giang | dung | cho | xong
+let tocDo=+luu.tocDo||.9,phuDe=luu.phuDe!==false,xung=luu.xung||'auto',tenGiong=luu.giong||'',tatCa=false;
+const traLoi=luu.traLoi||{}; // {chỉ số đoạn: đúng ngay lần đầu?}
+const ghi=()=>{try{localStorage.setItem(KHOA,JSON.stringify({cur,xa:xaNhat,tocDo,phuDe,xung,giong:tenGiong,traLoi}))}catch{}};
+
+/* ============ 6. GIỌNG ĐỌC (Web Speech API) ============ */
+const may_=window.speechSynthesis&&window.SpeechSynthesisUtterance?window.speechSynthesis:null;
+let dsGiong=[],coDanhSach=false,imLang=!may_,luot=0,cau=null,cps=13.5,hen=[],giuCau=null,daThuVoice=new Set();
+const NAM=/nam ?minh|\ban\b|\bmale/i;
+const laThay=()=>xung=='auto'?NAM.test(giongDung()?.name||''):xung=='thầy';
+const giongDung=()=>dsGiong.find(v=>v.voiceURI==tenGiong)||dsGiong[0];
+const diem=v=>(/natural|online|premium|enhanced/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/^vi/i.test(v.lang)?1:0);
+function napGiong(){
+  if(may_){const all=may_.getVoices();coDanhSach=all.length>0;dsGiong=all.filter(v=>/^vi/i.test(v.lang)||/vietnam|tiếng việt/i.test(v.name)).sort((a,b)=>diem(b)-diem(a))}
+  $('giong').innerHTML=dsGiong.length?'':`<option>${!may_?'Trình duyệt không hỗ trợ giọng đọc':coDanhSach?'Máy chưa có giọng tiếng Việt':'Giọng tiếng Việt mặc định của máy'}</option>`;
+  for(const v of dsGiong){const o=new Option(v.name.replace(/^Microsoft /,'')+(v.localService?'':' (cần mạng)'),v.voiceURI);$('giong').add(o)}
+  if(dsGiong.length)$('giong').value=giongDung().voiceURI;
+  $('giong').disabled=!dsGiong.length;
+  imLang=!may_||(coDanhSach&&!dsGiong.length);
+  $('huongDan').textContent=imLang?'Để có tiếng: trên máy tính, mở trang này bằng Microsoft Edge (có sẵn giọng Hoài My, Nam Minh miễn phí). Trên Android: Cài đặt → tìm “Chuyển văn bản thành giọng nói” → cài dữ liệu tiếng Việt, rồi mở bằng Chrome. Trên iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt. Trong lúc chưa có giọng, bài vẫn chạy bằng phụ đề.':'Giọng đọc có sẵn trên máy, miễn phí và không giới hạn. Trên máy tính, Microsoft Edge thường có giọng tiếng Việt tự nhiên nhất (Hoài My, Nam Minh).';
+  dangGV()}
+function dangGV(){const t=laThay();$('tocThay').style.display=$('caVat').style.display=t?'':'none';$('tocCo').style.display=$('maiCo').style.display=t?'none':''}
+const xh=s=>laThay()?s:s.replace(/thầy/g,'cô').replace(/Thầy/g,'Cô');
+
+function huy(){luot++;hen.forEach(clearTimeout);hen=[];clearInterval(huy.dem);document.body.classList.remove('noi');if(may_&&(may_.speaking||may_.pending))may_.cancel()}
+const sau=(ms,f)=>{const l=luot;hen.push(setTimeout(()=>l==luot&&f(),ms))};
+// Đọc một lời giảng: chia nhỏ, đọc nối tiếp bằng onend; xong thì gọi ketThuc
+function noi(loi,ketThuc,tu=0){huy();cau={loi,ketThuc,ds:chia(xh(loi),innerWidth<600?115:165),k:tu};cau.k=Math.min(tu,cau.ds.length-1);const ban=noi.ban;noi.ban=true;doTiep(ban)}
+function doTiep(tre){
+  const c=cau,l=luot;if(c.k>=c.ds.length){document.body.classList.remove('noi');c.ketThuc();return}
+  const chu=c.ds[c.k],tieng=doc(chu);let t0=0,xongRoi=false;
+  veChu(chu);
+  const du=()=>tieng.length/(cps*tocDo)*1000;
+  const chay=()=>{t0=performance.now();document.body.classList.add('noi');const sp=[...$('phuDe').querySelectorAll('span')];clearInterval(huy.dem);
+    huy.dem=setInterval(()=>{const n=Math.ceil((performance.now()-t0)/du()*sp.length);sp.forEach((s,i)=>s.classList.toggle('r',i<n))},120)};
+  const het=()=>{if(xongRoi||l!=luot)return;xongRoi=true;clearInterval(huy.dem);
+    if(t0&&!imLang&&tieng.length>25){const q=tieng.length/((performance.now()-t0)/1000)/tocDo;if(q>6&&q<28)cps=cps*.7+q*.3}
+    c.k++;hen.forEach(clearTimeout);hen=[];sau(c.k<c.ds.length?60:0,()=>doTiep())};
+  if(imLang){chay();sau(du()+350,het);return}
+  const phat=()=>{
+    const u=giuCau=new SpeechSynthesisUtterance(tieng),v=giongDung();if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):'vi-VN';u.rate=tocDo;
+    u.onstart=()=>l==luot&&!t0&&chay();u.onend=het;
+    u.onerror=e=>{if(l!=luot||xongRoi)return;if(e.error=='interrupted'||e.error=='canceled')return;
+      if(e.error=='not-allowed'){tamDung();bao('Trình duyệt đang chặn tiếng. Các em bấm “Tiếp tục” một lần nữa nhé.');return}
+      loiGiong()};
+    may_.resume();may_.speak(u);
+    const canh=()=>sau(4000,()=>{if(xongRoi)return;if(!t0)return loiGiong();if(performance.now()-t0>du()*2.6+5000||(!may_.speaking&&!may_.pending)){may_.cancel();het()}else canh()});
+    sau(8000,canh.bind(null))};
+  // Lần đầu phải gọi speak ngay trong cú bấm (yêu cầu của iPhone); sau khi cancel thì đợi một nhịp
+  tre?sau(90,phat):phat()}
+// Giọng hỏng: thử giọng Việt khác, hết giọng thì chạy bằng phụ đề
+function loiGiong(){const v=giongDung();daThuVoice.add(v?.voiceURI);const k=dsGiong.find(x=>!daThuVoice.has(x.voiceURI));
+  if(k){tenGiong=k.voiceURI;$('giong').value=k.voiceURI;dangGV()}else{imLang=true;bao('Máy chưa phát được giọng tiếng Việt, nên bài đang chạy bằng phụ đề. Các em có thể cài giọng để nghe thành tiếng.')}
+  if(cau)noi(cau.loi,cau.ketThuc,cau.k)}
+function veChu(s){$('phuDe').firstElementChild.innerHTML=s.split(/\s+/).map(w=>`<span>${viet(w)}</span>`).join(' ')}
+function bao(s){$('bao').firstElementChild.textContent=s;$('bao').hidden=false}
+
+/* ============ 7. ĐIỀU KHIỂN BÀI GIẢNG ============ */
+function hienToi(n){xaNhat=Math.max(xaNhat,n);DOAN.forEach(x=>{const e=$('d'+x.i),an=!(tatCa||x.i<=xaNhat);if(e.hidden&&!an&&x.i==n)e.classList.add('moi');e.hidden=an})}
+function cuonToi(e,muot=true){const m=$('cuon'),r=e.getBoundingClientRect(),q=m.getBoundingClientRect();const y=r.height>q.height*.8?r.top-q.top-12:r.top-q.top-(q.height-r.height)*.5;
+  m.scrollTo({top:m.scrollTop+y,behavior:muot&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
+function toSang(cuon=true){
+  document.querySelectorAll('.d.dang,.hoi.dang,#mucLuc .dang').forEach(e=>e.classList.remove('dang'));
+  const e=$('d'+cur);e.classList.add('dang');if(cuon)cuonToi(e);
+  const ml=[...$('mucLuc').querySelectorAll('button')].filter(b=>+b.dataset.i<=cur).pop();ml?.classList.add('dang');
+  if(ml&&!$('mucLuc').hidden){const n=$('mucLuc'),t=ml.offsetTop-n.offsetTop;if(t<n.scrollTop||t>n.scrollTop+n.clientHeight-70)n.scrollTop=t-90}
+  $('mucLuc').querySelectorAll('.muc').forEach((b,k)=>b.firstElementChild.textContent=xaNhat>=(DOAN.findIndex(x=>x.phan==k+1)+1||1e9)-1?'✓':k+1);
+  veTien()}
+function veTien(){$('thanh').value=cur;$('tenPhan').textContent=`Phần ${DOAN[cur].phan+1}/${BAI.length}: ${BAI[DOAN[cur].phan].ten}`;$('soDoan').textContent=`Đoạn ${cur+1}/${DOAN.length}`}
+const loiHoi=x=>x.loiGiang+' '+x.chon.map((c,k)=>`Đáp án ${chuCai[k]}: ${c[0].replace(/ \(.*\)$/,'')}.`).join(' ');
+function giang(i){
+  treo=null;cur=Math.max(0,Math.min(i,DOAN.length-1));$('bao').hidden=true;
+  if(imLang&&!giang.daBao){giang.daBao=true;bao(may_?'Máy này chưa có giọng đọc tiếng Việt, nên bài sẽ chạy bằng phụ đề. Để nghe thành tiếng, các em cài giọng tiếng Việt hoặc mở bằng Microsoft Edge.':'Trình duyệt này không hỗ trợ giọng đọc, nên bài sẽ chạy bằng phụ đề. Để nghe thành tiếng, các em mở trang bằng Chrome, Edge hoặc Safari.')}
+  hienToi(cur);toSang();datTT('giang');ghi();
+  const x=DOAN[cur];
+  if(x.loai=='hoi')noi(loiHoi(x),()=>datTT('cho'));
+  else noi(x.loiGiang,ketDoan)}
+function ketDoan(){if(cur<DOAN.length-1)sau(550,()=>giang(cur+1));else{datTT('xong');tongKet()}}
+function tamDung(){huy();datTT('dung')}
+function datTT(t){tt=t;const b=$('choi'),chay=t=='giang';
+  b.querySelector('path').setAttribute('d',chay?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');
+  b.lastElementChild.textContent={nghi:cur||xaNhat?'Học tiếp':'Bắt đầu',giang:'Tạm dừng',dung:'Tiếp tục',cho:'Học tiếp',xong:'Nghe lại bài'}[t];
+  if(t=='cho')veChu('Các em chọn một đáp án trên bảng nhé. Cứ bình tĩnh suy nghĩ, sai cũng không sao.'),$('phuDe').querySelectorAll('span').forEach(s=>s.classList.add('r'))}
+let treo=null; // giữ lời giảng đang dở khi nghe thử giọng
+function traCau(){if(!treo)return;cau=treo.cau;if(cau)cau.k=treo.k;treo=null}
+function bamChoi(){
+  traCau();
+  if(tt=='giang')tamDung();
+  else if(tt=='dung'&&cau){datTT('giang');noi(cau.loi,cau.ketThuc,cau.k)}
+  else if(tt=='cho')giang(cur+1);
+  else if(tt=='xong')giang(0);
+  else giang(cur)}
+function chonDA(i,k){
+  const x=DOAN[i],o=$('d'+i),c=x.chon[k];if(cur!=i){cur=i;hienToi(i);toSang(false)}
+  if(!(i in traLoi))traLoi[i]=!!c[2];
+  o.querySelectorAll('.chon button').forEach((b,j)=>{b.classList.toggle('dung',!!c[2]&&j==k);b.classList.toggle('sai',!c[2]&&j==k)});
+  o.querySelector('.gt').innerHTML=`<strong>${c[2]?'Đúng rồi!':'Chưa đúng, thử lại nhé.'}</strong>${viet(c[1])}`;
+  cuonToi(o);datTT('giang');ghi();
+  const khen=['Chính xác! ','Đúng rồi, giỏi lắm! ','Tuyệt vời! '][i%3];
+  if(c[2])noi(khen+c[1]+(cur<DOAN.length-2?' Mình đi tiếp nhé.':''),ketDoan);else noi('Chưa đúng rồi, nhưng không sao cả. '+c[1],()=>datTT('cho'))}
+function tongKet(){const h=DOAN.filter(x=>x.loai=='hoi'),n=h.filter(x=>traLoi[x.i]).length,b=$('ketQua');b.hidden=false;
+  b.innerHTML=`Em đã nghe hết bài và trả lời đúng ngay lần đầu <b>${n}/${h.length}</b> câu hỏi nhanh. Bấm vào bất kỳ dòng nào trên bảng để nghe lại.`;cuonToi(b)}
+
+/* ============ 8. NÚT BẤM ============ */
+$('choi').onclick=bamChoi;$('batDau').onclick=()=>tt=='giang'?cuonToi($('d'+cur)):tt=='dung'?bamChoi():giang(cur);
+$('lui').onclick=()=>giang(cur-1);$('toi').onclick=()=>cur<DOAN.length-1&&giang(cur+1);$('ngheLai').onclick=()=>giang(cur);
+$('nutTuDau').onclick=()=>{huy();tatCa=false;nutTC();xaNhat=0;for(const k in traLoi)delete traLoi[k];$('ketQua').hidden=true;document.querySelectorAll('.hoi').forEach(o=>{o.querySelector('.gt').textContent='';o.querySelectorAll('.dung,.sai').forEach(b=>b.classList.remove('dung','sai'))});giang(0)};
+const nutTC=()=>{const b=$('nutTatCa');b.setAttribute('aria-pressed',tatCa);ngan()};
+function ngan(){const hep=innerWidth<=820;$('nutTatCa').lastElementChild.textContent=tatCa?(hep?'Ẩn bớt':'Ẩn phần chưa giảng'):(hep?'Bài ghi':'Hiện toàn bộ bài ghi');$('nutTuDau').lastElementChild.textContent=hep?'Từ đầu':'Giảng lại từ đầu'}
+$('nutTatCa').onclick=()=>{tatCa=!tatCa;nutTC();hienToi(-1);cuonToi(tt=='nghi'?$('d0'):$('d'+cur),false)};
+const moML=m=>{$('mucLuc').hidden=!m;$('nutMucLuc').setAttribute('aria-expanded',m)};
+$('nutMucLuc').onclick=()=>moML($('mucLuc').hidden);$('mo').onclick=()=>moML(false);
+$('mucLuc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(innerWidth<=1080)moML(false);giang(+b.dataset.i)};
+$('bangViet').onclick=e=>{
+  const c=e.target.closest('.chon button'),o=e.target.closest('[data-i]');if(!o)return;
+  if(c)return chonDA(+o.dataset.i,+c.dataset.k);if(e.target.closest('.nghe'))return giang(+o.dataset.i);
+  if(o.classList.contains('hoi')||String(getSelection()))return;giang(+o.dataset.i)};
+$('thanh').oninput=e=>{const x=DOAN[+e.target.value];$('tenPhan').textContent=`Phần ${x.phan+1}/${BAI.length}: ${BAI[x.phan].ten}`;$('soDoan').textContent=`Đoạn ${x.i+1}/${DOAN.length}`};
+$('thanh').onchange=e=>giang(+e.target.value);
+const docLai=()=>{if(tt=='giang'&&cau)noi(cau.loi,cau.ketThuc,cau.k)};
+$('tocDo').value=[.75,.9,1,1.15,1.25].includes(tocDo)?String(tocDo).replace(/^0/,''):'.9';
+$('tocDo').onchange=e=>{tocDo=+e.target.value;ghi();docLai()};
+const datPD=()=>{document.body.classList.toggle('khongPD',!phuDe);$('nutPD').setAttribute('aria-pressed',phuDe)};
+$('nutPD').onclick=()=>{phuDe=!phuDe;datPD();ghi()};
+const moCD=m=>{$('caiDat').hidden=!m;$('nutCD').setAttribute('aria-expanded',m)};
+$('nutCD').onclick=()=>moCD($('caiDat').hidden);
+$('giong').onchange=e=>{tenGiong=e.target.value;daThuVoice.clear();dangGV();ghi();docLai()};
+$('xung').value=xung;$('xung').onchange=e=>{xung=e.target.value;dangGV();ghi();docLai()};
+$('thu').onclick=()=>{if(tt=='giang')tamDung();if(!treo)treo={cau,k:cau?.k};noi('Chào các em, đây là giọng của thầy. Các em nghe có rõ không?',traCau)};
+$('baoOk').onclick=()=>$('bao').hidden=true;$('baoCD').onclick=()=>{$('bao').hidden=true;moCD(true)};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#caiDat,#nutCD,#baoCD'))moCD(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key=='Escape'){moCD(false);if(innerWidth<=1080)moML(false);return}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select,input'))return;
+  const o=e.target.closest?.('.d');if(o&&(e.key=='Enter'||e.key==' ')){e.preventDefault();return giang(+o.dataset.i)}
+  if(e.target.matches('button')&&(e.key==' '||e.key=='Enter'))return;
+  const f={' ':bamChoi,ArrowLeft:$('lui').onclick,ArrowRight:$('toi').onclick,r:$('ngheLai').onclick,c:$('nutPD').onclick}[e.key.length>1?e.key:e.key.toLowerCase()];if(f){e.preventDefault();f()}});
+// Điện thoại tắt màn hình hoặc chuyển ứng dụng: tự tạm dừng để không mất đoạn
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tt=='giang'&&matchMedia('(pointer:coarse)').matches)tamDung()});
+addEventListener('pagehide',()=>may_?.cancel());addEventListener('resize',ngan);
+
+napGiong();if(may_){if(may_.addEventListener)may_.addEventListener('voiceschanged',napGiong);else may_.onvoiceschanged=napGiong}
+datPD();ngan();moML(innerWidth>1080);
+if(xaNhat){hienToi(-1);$('batDau').lastElementChild.textContent=`Học tiếp từ đoạn ${cur+1}`}
+veTien();datTT('nghi');
+}
+</script>
+</body>
+</html>
